@@ -26,7 +26,7 @@
       min-width: 320px;
       min-height: 100vh;
       margin: 0;
-      padding-bottom: calc(86px + env(safe-area-inset-bottom));
+      padding-bottom: calc(106px + env(safe-area-inset-bottom));
       background: radial-gradient(ellipse at 50% -12rem, rgba(106, 60, 12, .24), transparent 36rem), var(--bg);
       color: #f7f4ee;
       font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -42,7 +42,7 @@
       top: 0;
       display: grid;
       grid-template-columns: 48px 1fr 96px;
-      min-height: 68px;
+      min-height: 72px;
       align-items: center;
       padding: 8px 15px;
       border-bottom: 1px solid var(--line);
@@ -78,19 +78,22 @@
 
     .icon-link:hover, .icon-link:focus-visible { border-color: var(--gold); box-shadow: var(--glow); }
     .icon-link svg { width: 22px; height: 22px; }
+    .topbar > .icon-link, .header-actions .icon-link { width: 42px; height: 42px; border-color: transparent; border-radius: 8px; background: transparent; box-shadow: none; }
+    .topbar > .icon-link svg { width: 29px; height: 29px; }
+    .header-actions .icon-link svg { width: 27px; height: 27px; }
     .header-actions { display: flex; justify-content: flex-end; gap: 7px; }
-    .ticker { display: flex; min-height: 45px; align-items: center; gap: 12px; overflow: hidden; padding: 6px 15px; border-bottom: 1px solid rgba(255,255,255,.06); white-space: nowrap; }
+    .ticker { display: flex; min-height: 42px; align-items: center; gap: 12px; overflow: hidden; padding: 6px 15px; border-bottom: 1px solid rgba(255,255,255,.06); white-space: nowrap; }
     .live-pill { flex: 0 0 auto; padding: 3px 11px; border: 1px solid #c21d3e; border-radius: 8px; background: rgba(158,12,39,.2); font-size: 12px; font-weight: 850; box-shadow: 0 0 13px rgba(196,23,55,.2); }
     .live-pill::before { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #fa3151; content: ""; box-shadow: 0 0 8px #fa3151; }
     .ticker p { overflow: hidden; margin: 0; color: #ddd7cb; font-size: 13px; text-overflow: ellipsis; }
     main { padding: 15px 14px 28px; }
     .hero { display: block; overflow: hidden; border: 1px solid #ac782d; border-radius: 19px; background: #1b0b0b; box-shadow: 0 8px 26px rgba(0,0,0,.55), inset 0 0 20px rgba(255,207,89,.1); }
     .hero img { display: block; width: 100%; aspect-ratio: 2.55; object-fit: cover; }
-    .auth-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 17px 4% 18px; }
+    .auth-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 19px 4% 20px; }
     .button {
       position: relative;
       display: inline-flex;
-      min-height: 52px;
+      min-height: 62px;
       align-items: center;
       justify-content: center;
       gap: 9px;
@@ -126,19 +129,23 @@
     .button.full { width: 100%; }
     .button svg { width: 22px; height: 22px; color: var(--gold-pale); }
     .jackpot {
+      position: relative;
       display: flex;
       min-height: 68px;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       margin: 17px 3% 24px;
-      padding: 10px clamp(15px, 4vw, 28px);
+      padding: 10px clamp(18px, 4vw, 31px);
       border: 1px solid #d6ad4d;
       border-radius: 48px;
       background: linear-gradient(100deg, #21080b, #68101d 48%, #1a0808);
       box-shadow: inset 0 0 16px rgba(0,0,0,.55), 0 0 14px rgba(229,185,79,.14);
     }
 
+    .jackpot::before, .jackpot::after { position: absolute; top: 50%; width: 13px; height: 13px; border: 1px solid var(--gold-pale); border-radius: 50%; background: #541019; content: ""; transform: translateY(-50%); box-shadow: 0 0 10px rgba(229,185,79,.45); }
+    .jackpot::before { left: 8px; }
+    .jackpot::after { right: 8px; }
     .jackpot-title { color: var(--gold-pale); font: 800 clamp(14px, 3vw, 19px)/1.1 Georgia, serif; }
     .jackpot-title small { display: block; margin-top: 4px; color: var(--gold); font: 700 9px/1 system-ui, sans-serif; letter-spacing: .19em; }
     .jackpot-value { color: var(--gold-pale); font-size: clamp(14px, 3.5vw, 25px); font-weight: 900; white-space: nowrap; text-shadow: 0 0 12px rgba(255,218,117,.21); }
@@ -147,10 +154,10 @@
     .section-heading h2 { margin: 0; font-size: 18px; letter-spacing: .035em; }
     .section-heading h2::before { display: inline-block; width: 5px; height: 19px; margin-right: 9px; border-radius: 4px; background: #cb1838; content: ""; vertical-align: -3px; box-shadow: 0 0 10px rgba(203,24,56,.4); }
     .text-link { border: 0; background: none; color: var(--gold-pale); cursor: pointer; }
-    .categories { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 9px; }
+    .categories { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; }
     .category {
       display: grid;
-      min-height: 86px;
+      min-height: 84px;
       align-content: center;
       justify-items: center;
       gap: 5px;
@@ -158,16 +165,18 @@
       border-radius: 13px;
       background: linear-gradient(145deg, #211e19, #0b0a09 75%) padding-box, linear-gradient(145deg, rgba(255,255,255,.2), #725321, rgba(255,255,255,.06)) border-box;
       color: #f7f3ea;
-      font-size: 13px;
+      font-size: clamp(9px, 1.7vw, 12px);
+      text-align: center;
       box-shadow: inset 0 1px rgba(255,255,255,.09), 0 5px 12px rgba(0,0,0,.35);
       transition: transform .18s ease, box-shadow .18s ease;
     }
 
     .category:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(229,185,79,.18); }
     .category svg { width: 27px; height: 27px; fill: none; stroke: var(--gold-pale); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; filter: drop-shadow(0 0 6px rgba(229,185,79,.3)); }
+    .category.active { border-color: var(--gold-pale); background: linear-gradient(145deg, #70200e, #24100b 76%) padding-box, linear-gradient(145deg, #fff1b0, #d38b27 50%, #fff0b0) border-box; box-shadow: 0 0 9px rgba(246,202,99,.28), 0 0 20px rgba(246,202,99,.16); }
     .game-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
     .game-card { position: relative; display: block; min-width: 0; overflow: hidden; border: 1px solid #94682c; border-radius: 14px; background: #160e0c; box-shadow: 0 5px 14px rgba(0,0,0,.35); }
-    .game-card img { display: block; width: 100%; aspect-ratio: 1.5; object-fit: cover; }
+    .game-card img { display: block; width: 100%; aspect-ratio: 1.75; object-fit: cover; }
     .game-card span { position: absolute; right: 6px; bottom: 7px; left: 8px; overflow: hidden; color: #fff; font-size: 11px; font-weight: 800; text-overflow: ellipsis; text-shadow: 0 2px 4px #000; white-space: nowrap; }
     .game-card b { position: absolute; top: 7px; left: 7px; padding: 2px 7px; border-radius: 6px; background: #be1738; font-size: 10px; }
     .game-card b.new { background: var(--gold); color: #170f05; }
@@ -180,7 +189,7 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       width: min(100%,720px);
-      min-height: 76px;
+      min-height: 94px;
       margin-inline: auto;
       padding: 7px 10px max(7px, env(safe-area-inset-bottom));
       border-top: 1px solid rgba(229,185,79,.44);
@@ -192,7 +201,7 @@
     .nav-item { display: grid; align-content: center; justify-items: center; gap: 2px; border: 0; border-radius: 10px; background: transparent; color: #bdb5a8; font-size: 10px; }
     .nav-item svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
     .nav-item.active { color: var(--gold-pale); text-shadow: 0 0 10px rgba(255,220,126,.4); }
-    .nav-item.center span:first-child { display: grid; width: 52px; height: 52px; margin-top: -24px; place-items: center; border: 1px solid var(--gold-pale); border-radius: 50%; background: radial-gradient(circle at 35% 25%, #b97927, #361006 70%); color: #ffe39a; font: 900 17px Georgia,serif; letter-spacing: -2px; box-shadow: 0 0 0 4px #090807, 0 0 17px rgba(229,185,79,.4), inset 0 1px rgba(255,255,255,.3); }
+    .nav-item.center span:first-child { display: grid; width: 82px; height: 82px; margin-top: -39px; place-items: center; border: 2px solid var(--gold-pale); border-radius: 50%; background: radial-gradient(circle at 35% 25%, #c18a37, #53160b 52%, #160907 78%); color: #ffe39a; font: 900 23px Georgia,serif; letter-spacing: -2px; box-shadow: 0 0 0 5px #090807, 0 0 22px rgba(229,185,79,.48), inset 0 1px rgba(255,255,255,.35); }
     .page-main { min-height: calc(100vh - 150px); padding-top: 21px; }
     .page-intro { margin-bottom: 20px; }
     .page-kicker { margin: 0 0 5px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
@@ -241,7 +250,6 @@
     :focus-visible { outline: 2px solid var(--gold-pale); outline-offset: 3px; }
 
     @media (min-width: 600px) {
-      .categories { grid-template-columns: repeat(6,minmax(0,1fr)); }
       .category { min-height: 98px; }
       main { padding-inline: 20px; }
       .game-card img { aspect-ratio: 1.6; }
@@ -253,8 +261,8 @@
       .header-actions { gap: 4px; }
       .icon-link { width: 37px; height: 37px; }
       .jackpot { flex-wrap: wrap; }
-      .game-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-      .game-card:last-child { display: none; }
+      .game-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+      .game-card img { aspect-ratio: 1.25; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -338,8 +346,8 @@
       return `<a class="game-card" href="#/game/${game.id}" aria-label="Lihat ${game.title}"><img src="${game.image}" alt="" loading="lazy"><b class="${badgeClass}">${game.label}</b><span>${game.title}</span></a>`;
     }
 
-    function categoryTile(category) {
-      return `<a class="category" href="#/${categoryPath(category.id)}">${icon(category.icon)}<span>${category.title}</span></a>`;
+    function categoryTile(category, activeId = "") {
+      return `<a class="category${category.id === activeId ? " active" : ""}" href="#/${categoryPath(category.id)}"${category.id === activeId ? ' aria-current="page"' : ""}>${icon(category.icon)}<span>${category.title}</span></a>`;
     }
 
     function homePage() {
@@ -348,7 +356,7 @@
           <a class="hero" href="#/promos" aria-label="Lihat promosi terbaru"><img src="assets/hero-banner.jpg" alt="Banner bonus member baru"></a>
           <section class="auth-actions" aria-label="Akun">${link("register", `${icon("user")}<span>Daftar Sekarang</span>`, "button primary")}${link("login", `${icon("arrow")}<span>Masuk</span>`, "button")}</section>
           <section class="jackpot" aria-label="Contoh jackpot"><div class="jackpot-title">♛ JACKPOT<small>PROGRESSIVE</small></div><div class="jackpot-value">IDR 14.581.253.140</div></section>
-          <section class="section"><div class="section-heading"><h2>KATEGORI</h2></div><div class="categories">${categories.map(categoryTile).join("")}</div></section>
+          <section class="section"><div class="section-heading"><h2>KATEGORI</h2></div><div class="categories">${categories.map((category) => categoryTile(category, "popular")).join("")}</div></section>
           <section class="section"><div class="section-heading"><h2>GAME POPULER</h2>${link("category/popular", `Lihat Semua ${icon("arrow")}`, "text-link")}</div><div class="game-grid">${games.map(gameCard).join("")}</div></section>
         </main>${bottomNav("home")}`;
     }
@@ -425,7 +433,7 @@
       const selected = categories.find((item) => item.id === id) || categories[0];
       const matching = games.filter((game) => id === "popular" || game.category === id);
       const visible = matching.length ? matching : games;
-      return pageFrame(selected.title, `${pageIntro("KATEGORI", selected.title, selected.description)}<div class="categories">${categories.map(categoryTile).join("")}</div><section class="section"><div class="section-heading"><h2>KOLEKSI PILIHAN</h2></div><div class="game-grid">${visible.map(gameCard).join("")}</div><div class="notice">Kartu game menampilkan halaman informasi demo, bukan permainan aktif.</div></section>`, "game");
+      return pageFrame(selected.title, `${pageIntro("KATEGORI", selected.title, selected.description)}<div class="categories">${categories.map((category) => categoryTile(category, selected.id)).join("")}</div><section class="section"><div class="section-heading"><h2>KOLEKSI PILIHAN</h2></div><div class="game-grid">${visible.map(gameCard).join("")}</div><div class="notice">Kartu game menampilkan halaman informasi demo, bukan permainan aktif.</div></section>`, "game");
     }
 
     function gamePage(id) {
