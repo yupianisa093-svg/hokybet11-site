@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090807">
+  <meta name="description" content="Mockup responsif Hokybet11 dengan halaman demo untuk navigasi, promosi, kategori, dan akun.">
+  <title>Hokybet11 — Beranda</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090807;
+      --panel: #12100d;
+      --panel-light: #1b1711;
+      --gold: #e5b94f;
+      --gold-pale: #fff0b2;
+      --red: #be1738;
+      --muted: #a7a198;
+      --line: rgba(229, 185, 79, .27);
+      --glow: 0 0 22px rgba(229, 185, 79, .2);
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding-bottom: calc(86px + env(safe-area-inset-bottom));
+      background: radial-gradient(ellipse at 50% -12rem, rgba(106, 60, 12, .24), transparent 36rem), var(--bg);
+      color: #f7f4ee;
+      font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    .shell { width: min(100%, 720px); min-height: 100vh; margin-inline: auto; overflow: hidden; }
+    .topbar {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      display: grid;
+      grid-template-columns: 48px 1fr 96px;
+      min-height: 68px;
+      align-items: center;
+      padding: 8px 15px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 8, 7, .96);
+      box-shadow: 0 7px 20px rgba(0,0,0,.32);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar.compact { grid-template-columns: 48px 1fr 48px; }
+    .brand {
+      justify-self: center;
+      color: var(--gold-pale);
+      font: italic 900 clamp(23px, 6vw, 37px)/1 Georgia, "Times New Roman", serif;
+      letter-spacing: -1.3px;
+      text-shadow: 0 2px #70440d, 0 0 17px rgba(246, 195, 72, .3);
+      white-space: nowrap;
+    }
+
+    .brand em { color: #cc2438; font-style: italic; }
+    .brand.small { justify-self: start; font-size: 21px; }
+    .icon-link {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(229,185,79,.24);
+      border-radius: 50%;
+      background: linear-gradient(145deg, #201b12, #0c0a08);
+      color: var(--gold-pale);
+      box-shadow: inset 0 1px rgba(255,255,255,.1), 0 0 13px rgba(229,185,79,.08);
+      transition: .18s ease;
+    }
+
+    .icon-link:hover, .icon-link:focus-visible { border-color: var(--gold); box-shadow: var(--glow); }
+    .icon-link svg { width: 22px; height: 22px; }
+    .header-actions { display: flex; justify-content: flex-end; gap: 7px; }
+    .ticker { display: flex; min-height: 45px; align-items: center; gap: 12px; overflow: hidden; padding: 6px 15px; border-bottom: 1px solid rgba(255,255,255,.06); white-space: nowrap; }
+    .live-pill { flex: 0 0 auto; padding: 3px 11px; border: 1px solid #c21d3e; border-radius: 8px; background: rgba(158,12,39,.2); font-size: 12px; font-weight: 850; box-shadow: 0 0 13px rgba(196,23,55,.2); }
+    .live-pill::before { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #fa3151; content: ""; box-shadow: 0 0 8px #fa3151; }
+    .ticker p { overflow: hidden; margin: 0; color: #ddd7cb; font-size: 13px; text-overflow: ellipsis; }
+    main { padding: 15px 14px 28px; }
+    .hero { display: block; overflow: hidden; border: 1px solid #ac782d; border-radius: 19px; background: #1b0b0b; box-shadow: 0 8px 26px rgba(0,0,0,.55), inset 0 0 20px rgba(255,207,89,.1); }
+    .hero img { display: block; width: 100%; aspect-ratio: 2.55; object-fit: cover; }
+    .auth-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 17px 4% 18px; }
+    .button {
+      position: relative;
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      overflow: hidden;
+      padding: 10px 17px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      background: linear-gradient(110deg, #211a10, #090807 54%, #1d160b) padding-box, linear-gradient(120deg, #fff0b2, #b77b24 45%, #fff0b2) border-box;
+      color: #fff9e9;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: inset 0 1px rgba(255,255,255,.16), 0 5px 15px rgba(0,0,0,.4);
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+
+    .button::after {
+      position: absolute;
+      top: -80%;
+      left: -65%;
+      width: 38%;
+      height: 260%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+      content: "";
+      transform: rotate(22deg);
+      transition: left .65s ease;
+    }
+
+    .button:hover::after { left: 130%; }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.13); box-shadow: 0 7px 20px rgba(0,0,0,.5), 0 0 18px rgba(229,185,79,.21); }
+    .button:active { transform: translateY(1px); }
+    .button.primary { background: linear-gradient(110deg, #8d1027, #c51a39 52%, #750b21) padding-box, linear-gradient(120deg, #ffe7a2, #e62f51 43%, #ffd977) border-box; box-shadow: inset 0 1px rgba(255,255,255,.24), 0 5px 17px rgba(0,0,0,.45), 0 0 17px rgba(193,20,49,.2); }
+    .button.subtle { min-height: 43px; border-color: rgba(229,185,79,.35); background: #100e0b; box-shadow: none; }
+    .button.full { width: 100%; }
+    .button svg { width: 22px; height: 22px; color: var(--gold-pale); }
+    .jackpot {
+      display: flex;
+      min-height: 68px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 17px 3% 24px;
+      padding: 10px clamp(15px, 4vw, 28px);
+      border: 1px solid #d6ad4d;
+      border-radius: 48px;
+      background: linear-gradient(100deg, #21080b, #68101d 48%, #1a0808);
+      box-shadow: inset 0 0 16px rgba(0,0,0,.55), 0 0 14px rgba(229,185,79,.14);
+    }
+
+    .jackpot-title { color: var(--gold-pale); font: 800 clamp(14px, 3vw, 19px)/1.1 Georgia, serif; }
+    .jackpot-title small { display: block; margin-top: 4px; color: var(--gold); font: 700 9px/1 system-ui, sans-serif; letter-spacing: .19em; }
+    .jackpot-value { color: var(--gold-pale); font-size: clamp(14px, 3.5vw, 25px); font-weight: 900; white-space: nowrap; text-shadow: 0 0 12px rgba(255,218,117,.21); }
+    .section { margin-top: 25px; }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 13px; }
+    .section-heading h2 { margin: 0; font-size: 18px; letter-spacing: .035em; }
+    .section-heading h2::before { display: inline-block; width: 5px; height: 19px; margin-right: 9px; border-radius: 4px; background: #cb1838; content: ""; vertical-align: -3px; box-shadow: 0 0 10px rgba(203,24,56,.4); }
+    .text-link { border: 0; background: none; color: var(--gold-pale); cursor: pointer; }
+    .categories { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 9px; }
+    .category {
+      display: grid;
+      min-height: 86px;
+      align-content: center;
+      justify-items: center;
+      gap: 5px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #211e19, #0b0a09 75%) padding-box, linear-gradient(145deg, rgba(255,255,255,.2), #725321, rgba(255,255,255,.06)) border-box;
+      color: #f7f3ea;
+      font-size: 13px;
+      box-shadow: inset 0 1px rgba(255,255,255,.09), 0 5px 12px rgba(0,0,0,.35);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .category:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(229,185,79,.18); }
+    .category svg { width: 27px; height: 27px; fill: none; stroke: var(--gold-pale); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; filter: drop-shadow(0 0 6px rgba(229,185,79,.3)); }
+    .game-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    .game-card { position: relative; display: block; min-width: 0; overflow: hidden; border: 1px solid #94682c; border-radius: 14px; background: #160e0c; box-shadow: 0 5px 14px rgba(0,0,0,.35); }
+    .game-card img { display: block; width: 100%; aspect-ratio: 1.5; object-fit: cover; }
+    .game-card span { position: absolute; right: 6px; bottom: 7px; left: 8px; overflow: hidden; color: #fff; font-size: 11px; font-weight: 800; text-overflow: ellipsis; text-shadow: 0 2px 4px #000; white-space: nowrap; }
+    .game-card b { position: absolute; top: 7px; left: 7px; padding: 2px 7px; border-radius: 6px; background: #be1738; font-size: 10px; }
+    .game-card b.new { background: var(--gold); color: #170f05; }
+    .bottom-nav {
+      position: fixed;
+      z-index: 10;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      width: min(100%,720px);
+      min-height: 76px;
+      margin-inline: auto;
+      padding: 7px 10px max(7px, env(safe-area-inset-bottom));
+      border-top: 1px solid rgba(229,185,79,.44);
+      background: rgba(8,7,6,.97);
+      box-shadow: 0 -8px 22px rgba(0,0,0,.52);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-item { display: grid; align-content: center; justify-items: center; gap: 2px; border: 0; border-radius: 10px; background: transparent; color: #bdb5a8; font-size: 10px; }
+    .nav-item svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+    .nav-item.active { color: var(--gold-pale); text-shadow: 0 0 10px rgba(255,220,126,.4); }
+    .nav-item.center span:first-child { display: grid; width: 52px; height: 52px; margin-top: -24px; place-items: center; border: 1px solid var(--gold-pale); border-radius: 50%; background: radial-gradient(circle at 35% 25%, #b97927, #361006 70%); color: #ffe39a; font: 900 17px Georgia,serif; letter-spacing: -2px; box-shadow: 0 0 0 4px #090807, 0 0 17px rgba(229,185,79,.4), inset 0 1px rgba(255,255,255,.3); }
+    .page-main { min-height: calc(100vh - 150px); padding-top: 21px; }
+    .page-intro { margin-bottom: 20px; }
+    .page-kicker { margin: 0 0 5px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+    h1 { margin: 0; color: var(--gold-pale); font: 800 clamp(26px,7vw,35px)/1.13 Georgia, "Times New Roman", serif; letter-spacing: -.3px; }
+    .page-intro p:not(.page-kicker) { margin: 8px 0 0; color: var(--muted); }
+    .panel { margin: 14px 0; padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(145deg, rgba(31,26,18,.95), rgba(14,12,10,.98)); box-shadow: 0 9px 25px rgba(0,0,0,.24); }
+    .panel h2 { margin: 0 0 8px; font-size: 17px; }
+    .panel p { margin: 5px 0; color: var(--muted); }
+    .list { display: grid; gap: 10px; }
+    .list-row { display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.07); border-radius: 12px; background: rgba(255,255,255,.025); }
+    .list-row strong { display: block; font-size: 14px; }
+    .list-row small { display: block; margin-top: 2px; color: var(--muted); }
+    .list-row .arrow { color: var(--gold); font-size: 20px; }
+    .form { display: grid; gap: 13px; }
+    .field { display: grid; gap: 6px; color: #e7dfcf; font-size: 13px; font-weight: 650; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 47px;
+      padding: 11px 13px;
+      border: 1px solid rgba(229,185,79,.25);
+      border-radius: 10px;
+      outline: none;
+      background: #0b0a08;
+      color: #fff;
+    }
+
+    .field input:focus, .field select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(229,185,79,.1); }
+    .notice { margin: 14px 0; padding: 12px 14px; border: 1px solid rgba(229,185,79,.25); border-radius: 11px; background: rgba(229,185,79,.06); color: #d4c9b2; font-size: 12px; }
+    .notice.warning { border-color: rgba(232,86,92,.35); background: rgba(169,17,39,.09); }
+    .method-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+    .method { display: grid; min-height: 48px; place-items: center; padding: 8px; border: 1px solid rgba(229,185,79,.23); border-radius: 10px; background: #100e0b; color: #e9e3d8; text-align: center; cursor: pointer; }
+    .method.selected { border-color: var(--gold); background: rgba(181,128,36,.14); box-shadow: 0 0 13px rgba(229,185,79,.12); }
+    .promo-image { display: block; width: 100%; margin: 10px 0 14px; border: 1px solid #9d6a26; border-radius: 13px; }
+    .profile-head { display: flex; align-items: center; gap: 14px; }
+    .avatar { display: grid; width: 54px; height: 54px; flex: 0 0 54px; place-items: center; border: 1px solid var(--gold); border-radius: 50%; background: linear-gradient(135deg,#563009,#160d08); color: var(--gold-pale); font-size: 23px; }
+    .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .support-card { display: grid; min-height: 112px; align-content: center; justify-items: start; gap: 5px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); }
+    .support-card svg { width: 24px; height: 24px; color: var(--gold); }
+    .support-card small { color: var(--muted); }
+    .chat-box { display: grid; min-height: 250px; align-content: end; gap: 10px; }
+    .chat-message { width: fit-content; max-width: 88%; padding: 10px 13px; border-radius: 12px; background: #201b13; color: #e8e0d3; font-size: 13px; }
+    .chat-message.mine { justify-self: end; border: 1px solid rgba(229,185,79,.24); background: #391019; }
+    .empty { padding: 28px 15px; text-align: center; color: var(--muted); }
+    .toast { position: fixed; z-index: 20; right: 16px; bottom: calc(90px + env(safe-area-inset-bottom)); left: 16px; width: fit-content; max-width: min(440px, calc(100vw - 32px)); margin-inline: auto; padding: 11px 15px; border: 1px solid rgba(229,185,79,.4); border-radius: 11px; background: #1b1711; color: #fff2cd; box-shadow: 0 8px 26px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--gold-pale); outline-offset: 3px; }
+
+    @media (min-width: 600px) {
+      .categories { grid-template-columns: repeat(6,minmax(0,1fr)); }
+      .category { min-height: 98px; }
+      main { padding-inline: 20px; }
+      .game-card img { aspect-ratio: 1.6; }
+    }
+
+    @media (max-width: 370px) {
+      .topbar { grid-template-columns: 40px 1fr 82px; padding-inline: 9px; }
+      .brand { font-size: 21px; }
+      .header-actions { gap: 4px; }
+      .icon-link { width: 37px; height: 37px; }
+      .jackpot { flex-wrap: wrap; }
+      .game-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .game-card:last-child { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" id="app" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const categories = [
+      { id: "popular", title: "Popular", icon: "crown", description: "Pilihan favorit yang sedang ramai dimainkan." },
+      { id: "slot", title: "Slot", icon: "slot", description: "Jelajahi koleksi slot bertema menarik." },
+      { id: "live-casino", title: "Live Casino", icon: "roulette", description: "Lihat pilihan permainan meja live." },
+      { id: "olahraga", title: "Olahraga", icon: "ball", description: "Temukan informasi kategori olahraga." },
+      { id: "poker", title: "Poker", icon: "cards", description: "Jelajahi halaman kategori poker." },
+      { id: "e-game", title: "E-Game", icon: "gamepad", description: "Lihat koleksi e-game pilihan." }
+    ];
+
+    const games = [
+      { id: "dragon-treasure", title: "Dragon Treasure", category: "slot", label: "HOT", image: "assets/game-dragon.jpg", description: "Petualangan bertema naga dan harta karun." },
+      { id: "thunder-king", title: "Thunder King", category: "popular", label: "BARU", image: "assets/game-thunder.jpg", description: "Petualangan mitologi dengan suasana dramatis." },
+      { id: "queens-fortune", title: "Queen's Fortune", category: "slot", label: "HOT", image: "assets/game-queen.jpg", description: "Kisah fantasi kerajaan dengan visual berkilau." }
+    ];
+
+    const iconPaths = {
+      menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+      back: '<path d="m15 18-6-6 6-6"/><path d="M9 12h11"/>',
+      support: '<path d="M4 13v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/><path d="M17 19c-.8 1-2 1.5-4 1.5"/>',
+      bell: '<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/>',
+      home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10Z"/>',
+      gift: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M2 8h20M12 8H7a3 3 0 1 1 3-3l2 3Zm0 0h5a3 3 0 1 0-3-3l-2 3Z"/>',
+      bank: '<path d="M3 21h18M5 18V9m4 9V9m6 9V9m4 9V9M3 7l9-4 9 4v2H3V7Z"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2H4Z"/>',
+      crown: '<path d="m4 9 5 4 3-8 3 8 5-4-2 10H6L4 9Z"/><path d="M7 22h10"/>',
+      slot: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 15h8M9 3h6"/>',
+      roulette: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="m12 3 2 7m7 2-7 2m-2 7-2-7m-7-2 7-2"/>',
+      ball: '<circle cx="12" cy="12" r="9"/><path d="m12 6 3 2-1 4h-4l-1-4 3-2Zm-2 6-4 2m8-2 4 2m-10-7 3 3m6-3-3 3m-4 4 1 5m5-5-1 5"/>',
+      cards: '<rect x="4" y="4" width="12" height="17" rx="2" transform="rotate(-8 4 4)"/><rect x="11" y="5" width="10" height="15" rx="2" transform="rotate(8 11 5)"/>',
+      gamepad: '<path d="M8 9h8a5 5 0 0 1 4.8 6.4l-.6 2.2a2 2 0 0 1-3.2 1l-2-1.6h-6l-2 1.6a2 2 0 0 1-3.2-1l-.6-2.2A5 5 0 0 1 8 9Z"/><path d="M8 12v4m-2-2h4m6-.5h.01m3 2h.01"/>',
+      chat: '<path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 12h8m-8-3h5"/>',
+      arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>'
+    };
+
+    const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.arrow}</svg>`;
+    const link = (path, label, className = "") => `<a class="${className}" href="#/${path}">${label}</a>`;
+    const categoryPath = (id) => `category/${id}`;
+    const app = document.getElementById("app");
+    let toastTimer;
+
+    function bottomNav(active) {
+      const items = [
+        ["home", "Beranda", "home", "home"],
+        ["promos", "Promosi", "gift", "promos"],
+        ["category/popular", "Game", "center", "game"],
+        ["banking", "Banking", "bank", "banking"],
+        ["account", "Akun", "user", "account"]
+      ];
+      return `<nav class="bottom-nav" aria-label="Navigasi utama">${items.map(([path,label,type,id]) => {
+        const selected = active === id ? " active" : "";
+        const symbol = type === "center" ? '<span>777</span>' : `${icon(type)}`;
+        return `<a class="nav-item${selected}${type === "center" ? " center" : ""}" href="#/${path}"${selected ? ' aria-current="page"' : ""}>${symbol}<span>${label}</span></a>`;
+      }).join("")}</nav>`;
+    }
+
+    function header(compact = false, title = "") {
+      if (compact) {
+        return `<header class="topbar compact">${link("home", icon("back"), "icon-link")}<div class="brand small">${title}</div>${link("support", icon("support"), "icon-link")}</header>`;
+      }
+      return `<header class="topbar">${link("menu", icon("menu"), "icon-link")}<a class="brand" href="#/home" aria-label="Hokybet11 beranda">♛ HOKYBET<em>11</em></a><div class="header-actions">${link("support", icon("support"), "icon-link")}${link("notifications", icon("bell"), "icon-link")}</div></header>`;
+    }
+
+    function pageIntro(kicker, title, description) {
+      return `<div class="page-intro"><p class="page-kicker">${kicker}</p><h1>${title}</h1><p>${description}</p></div>`;
+    }
+
+    function gameCard(game) {
+      const badgeClass = game.label === "BARU" ? "new" : "";
+      return `<a class="game-card" href="#/game/${game.id}" aria-label="Lihat ${game.title}"><img src="${game.image}" alt="" loading="lazy"><b class="${badgeClass}">${game.label}</b><span>${game.title}</span></a>`;
+    }
+
+    function categoryTile(category) {
+      return `<a class="category" href="#/${categoryPath(category.id)}">${icon(category.icon)}<span>${category.title}</span></a>`;
+    }
+
+    function homePage() {
+      return `${header()}<div class="ticker"><span class="live-pill">LIVE</span><p>Selamat datang di Hokybet11 — jelajahi halaman demo kami</p></div>
+        <main>
+          <a class="hero" href="#/promos" aria-label="Lihat promosi terbaru"><img src="assets/hero-banner.jpg" alt="Banner bonus member baru"></a>
+          <section class="auth-actions" aria-label="Akun">${link("register", `${icon("user")}<span>Daftar Sekarang</span>`, "button primary")}${link("login", `${icon("arrow")}<span>Masuk</span>`, "button")}</section>
+          <section class="jackpot" aria-label="Contoh jackpot"><div class="jackpot-title">♛ JACKPOT<small>PROGRESSIVE</small></div><div class="jackpot-value">IDR 14.581.253.140</div></section>
+          <section class="section"><div class="section-heading"><h2>KATEGORI</h2></div><div class="categories">${categories.map(categoryTile).join("")}</div></section>
+          <section class="section"><div class="section-heading"><h2>GAME POPULER</h2>${link("category/popular", `Lihat Semua ${icon("arrow")}`, "text-link")}</div><div class="game-grid">${games.map(gameCard).join("")}</div></section>
+        </main>${bottomNav("home")}`;
+    }
+
+    function pageFrame(title, content, active = "") {
+      return `${header(true, title)}<main class="page-main">${content}</main>${bottomNav(active)}`;
+    }
+
+    function authPage(type) {
+      const signup = type === "register";
+      const title = signup ? "Daftar akun" : "Masuk akun";
+      const intro = signup ? "Buat profil demo untuk melihat alur halaman." : "Masuk ke halaman akun demo.";
+      const fields = signup
+        ? `<label class="field">Nama pengguna<input name="username" autocomplete="username" required placeholder="Contoh: hoky_user"></label><label class="field">Nomor ponsel<input name="phone" inputmode="tel" autocomplete="tel" required placeholder="Nomor ponsel"></label><label class="field">Kata sandi demo<input name="password" type="password" autocomplete="new-password" minlength="6" required placeholder="Minimal 6 karakter"></label>`
+        : `<label class="field">Nama pengguna<input name="username" autocomplete="username" required placeholder="Nama pengguna demo"></label><label class="field">Kata sandi demo<input name="password" type="password" autocomplete="current-password" required placeholder="Kata sandi demo"></label>`;
+      return pageFrame(title, `${pageIntro("AKUN DEMO", title, intro)}
+        <section class="panel"><form class="form" data-demo-form>${fields}<button class="button primary full" type="submit">${signup ? "Buat akun demo" : "Masuk demo"}</button><div class="form-status" aria-live="polite"></div></form>
+        <div class="notice warning">Prototipe saja: formulir ini tidak terhubung ke server dan tidak menyimpan atau mengirim data. Jangan masukkan kata sandi asli.</div>
+        <p style="text-align:center;color:var(--muted)">${signup ? `Sudah memiliki akun? ${link("login","Masuk")}` : `Belum memiliki akun? ${link("register","Daftar")}`}</p></section>`, "account");
+    }
+
+    function promoPage() {
+      return pageFrame("Promosi", `${pageIntro("PENAWARAN", "Promosi & bonus", "Contoh halaman promosi untuk melihat tata letak dan informasi.")}<section class="panel"><img class="promo-image" src="assets/hero-banner.jpg" alt="Banner promosi contoh"><h2>Bonus member baru</h2><p>Banner ini merupakan contoh desain. Syarat dan penawaran asli perlu dihubungkan setelah integrasi API.</p><div class="notice">Informasi promosi di halaman ini bersifat demo.</div><button class="button primary full" data-action="demo">Lihat detail promosi</button></section><section class="panel"><h2>Program pilihan</h2><div class="list">${listRow("Program mingguan","Rincian tersedia setelah API diintegrasikan","arrow")}${listRow("Program loyalitas","Rincian tersedia setelah API diintegrasikan","arrow")}</div></section>`, "promos");
+    }
+
+    function listRow(title, subtitle, iconName = "arrow", href = "#/support") {
+      return `<a class="list-row" href="${href}"><span><strong>${title}</strong><small>${subtitle}</small></span><span class="arrow">${icon(iconName)}</span></a>`;
+    }
+
+    function bankingPage(section = "deposit") {
+      const tabs = `<div class="method-grid">${link("banking/deposit","Deposit",`method${section === "deposit" ? " selected" : ""}`)}${link("banking/withdraw","Penarikan",`method${section === "withdraw" ? " selected" : ""}`)}${link("banking/history","Riwayat",`method${section === "history" ? " selected" : ""}`)}</div>`;
+      let body;
+      if (section === "history") {
+        body = `<section class="panel"><h2>Aktivitas demo</h2><div class="empty">Belum ada transaksi. Riwayat asli akan muncul setelah API perbankan terhubung.</div></section>`;
+      } else {
+        const deposit = section !== "withdraw";
+        body = `<section class="panel"><h2>${deposit ? "Pilih metode deposit" : "Pilih metode penarikan"}</h2><div class="method-grid">${["Transfer bank","E-wallet","QR pembayaran","Metode lainnya"].map((method,i) => `<button class="method${i === 0 ? " selected" : ""}" data-action="method" type="button">${method}</button>`).join("")}</div>
+          <form class="form" data-demo-form style="margin-top:15px"><label class="field">Nominal contoh<input type="number" min="1" required placeholder="Masukkan nominal"></label>${deposit ? "" : '<label class="field">Tujuan demo<input placeholder="Nomor rekening / e-wallet"></label>'}<button class="button primary full" type="submit">${deposit ? "Lanjutkan demo" : "Ajukan demo"}</button><div class="form-status" aria-live="polite"></div></form>
+          <div class="notice warning">Banking tidak aktif dalam demo ini. Tidak ada pembayaran atau penarikan yang diproses.</div></section>`;
+      }
+      return pageFrame("Banking", `${pageIntro("PUSAT TRANSAKSI", "Banking", "Pilih bagian untuk melihat contoh alur banking.")}${tabs}${body}`, "banking");
+    }
+
+    function accountPage() {
+      return pageFrame("Akun", `${pageIntro("AREA PENGGUNA", "Akun saya", "Profil dan pengaturan akun versi demo.")}<section class="panel profile-head"><div class="avatar">${icon("user")}</div><div><h2 style="margin:0">Pengunjung</h2><p style="margin:3px 0;color:var(--muted)">Status: belum masuk</p></div></section><section class="panel list">${listRow("Masuk ke akun","Buka halaman masuk","user","#/login")}${listRow("Buat akun","Buka formulir demo","user","#/register")}${listRow("Riwayat aktivitas","Lihat riwayat demo","arrow","#/history")}${listRow("Bantuan","Hubungi pusat bantuan","support","#/support")}</section><div class="notice">Profil dan saldo belum terhubung ke backend.</div>`, "account");
+    }
+
+    function historyPage() {
+      return pageFrame("Riwayat", `${pageIntro("AKTIVITAS", "Riwayat", "Ringkasan aktivitas akun contoh.")}<section class="panel"><div class="empty"><div style="font-size:28px;color:var(--gold)">◷</div><strong>Belum ada aktivitas</strong><p>Riwayat akan tampil setelah login dan API terhubung.</p></div></section>${listRow("Lihat banking","Buka transaksi demo","bank","#/banking/history")}`, "account");
+    }
+
+    function supportPage() {
+      return pageFrame("Bantuan", `${pageIntro("KAMI SIAP MEMBANTU", "Pusat bantuan", "Pilih topik bantuan. Kontak asli dapat ditambahkan nanti.")}<div class="support-grid">
+        <a class="support-card" href="#/live-chat">${icon("chat")}<strong>Live chat</strong><small>Buka tampilan chat demo</small></a>
+        <button class="support-card" data-action="demo" type="button">${icon("support")}<strong>Pusat bantuan</strong><small>Jam layanan akan diatur nanti</small></button>
+        <a class="support-card" href="#/notifications">${icon("bell")}<strong>Pengumuman</strong><small>Lihat notifikasi demo</small></a>
+        <a class="support-card" href="#/account">${icon("user")}<strong>Akun</strong><small>Pengaturan profil demo</small></a>
+      </div><div class="notice">Belum ada kontak layanan yang dihubungkan.</div>`);
+    }
+
+    function notificationPage() {
+      return pageFrame("Notifikasi", `${pageIntro("PEMBARUAN", "Notifikasi", "Pengumuman dan info contoh.")}<section class="panel list">${listRow("Selamat datang","Mockup website siap untuk integrasi API.","bell","#/home")}${listRow("Info demo","Konten ini hanya contoh tampilan.","bell","#/promos")}</section>`);
+    }
+
+    function menuPage() {
+      return pageFrame("Menu", `${pageIntro("NAVIGASI", "Semua menu", "Akses cepat ke halaman dalam prototipe.")}<section class="panel list">${listRow("Beranda","Lihat halaman utama","home","#/home")}${listRow("Promosi","Lihat promosi contoh","gift","#/promos")}${listRow("Game populer","Pilih kategori atau game","gamepad","#/category/popular")}${listRow("Banking","Deposit, penarikan, riwayat demo","bank","#/banking")}${listRow("Akun","Profil dan login demo","user","#/account")}${listRow("Bantuan","Pusat bantuan","support","#/support")}</section>`);
+    }
+
+    function liveChatPage() {
+      return pageFrame("Live chat", `${pageIntro("BANTUAN", "Live chat demo", "Contoh tampilan percakapan. Pesan tidak dikirim ke layanan nyata.")}<section class="panel chat-box" id="chat-box"><div class="chat-message">Halo! Ini tampilan live chat demo. Ada yang bisa dibantu?</div></section><form class="form" data-chat-form><label class="field">Pesan demo<input name="message" required maxlength="240" placeholder="Tulis pesan..." autocomplete="off"></label><button class="button primary full" type="submit">Kirim pesan demo</button></form><div class="notice">Chat belum terhubung ke petugas atau server.</div>`);
+    }
+
+    function categoryPage(id) {
+      const selected = categories.find((item) => item.id === id) || categories[0];
+      const matching = games.filter((game) => id === "popular" || game.category === id);
+      const visible = matching.length ? matching : games;
+      return pageFrame(selected.title, `${pageIntro("KATEGORI", selected.title, selected.description)}<div class="categories">${categories.map(categoryTile).join("")}</div><section class="section"><div class="section-heading"><h2>KOLEKSI PILIHAN</h2></div><div class="game-grid">${visible.map(gameCard).join("")}</div><div class="notice">Kartu game menampilkan halaman informasi demo, bukan permainan aktif.</div></section>`, "game");
+    }
+
+    function gamePage(id) {
+      const game = games.find((item) => item.id === id) || games[0];
+      return pageFrame(game.title, `${pageIntro("INFORMASI GAME", game.title, game.description)}<section class="panel"><img class="promo-image" src="${game.image}" alt="Artwork ${game.title}"><h2>${game.title}</h2><p>${game.description}</p><button class="button primary full" data-action="launch-demo" type="button">Buka halaman demo</button></section><div class="notice warning">Game belum terhubung ke penyedia, akun, atau layanan backend. Tombol ini hanya menampilkan konfirmasi demo.</div>${listRow("Kembali ke kategori","Jelajahi game lainnya","arrow","#/category/popular")}`, "game");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function render() {
+      const route = (location.hash.replace(/^#\/?/, "") || "home").split("/");
+      const section = route[0] || "home";
+      if (section === "home") app.innerHTML = homePage();
+      else if (section === "register" || section === "login") app.innerHTML = authPage(section);
+      else if (section === "promos") app.innerHTML = promoPage();
+      else if (section === "banking") app.innerHTML = bankingPage(route[1] || "deposit");
+      else if (section === "account") app.innerHTML = accountPage();
+      else if (section === "history") app.innerHTML = historyPage();
+      else if (section === "support") app.innerHTML = supportPage();
+      else if (section === "notifications") app.innerHTML = notificationPage();
+      else if (section === "menu") app.innerHTML = menuPage();
+      else if (section === "live-chat") app.innerHTML = liveChatPage();
+      else if (section === "category") app.innerHTML = categoryPage(route[1]);
+      else if (section === "game") app.innerHTML = gamePage(route[1]);
+      else app.innerHTML = homePage();
+      const heading = app.querySelector("h1");
+      document.title = `${heading ? heading.textContent : "Beranda"} — Hokybet11`;
+      window.scrollTo(0, 0);
+    }
+
+    window.addEventListener("hashchange", render);
+    app.addEventListener("submit", (event) => {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement)) return;
+      event.preventDefault();
+      const status = form.querySelector(".form-status");
+      if (form.matches("[data-chat-form]")) {
+        const input = form.elements.message;
+        const message = input.value.trim();
+        if (!message) return;
+        const box = document.getElementById("chat-box");
+        box.insertAdjacentHTML("beforeend", `<div class="chat-message mine"></div>`);
+        box.lastElementChild.textContent = message;
+        input.value = "";
+        box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        showToast("Pesan hanya tampil di pratinjau ini; belum dikirim ke server.");
+      } else if (form.matches("[data-demo-form]")) {
+        if (status) status.innerHTML = `<div class="notice">Form demo berfungsi secara lokal. Data tidak dikirim atau disimpan; backend belum terhubung.</div>`;
+      }
+    });
+
+    app.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-action]");
+      if (!target) return;
+      const action = target.dataset.action;
+      if (action === "method") {
+        target.parentElement.querySelectorAll(".method").forEach((item) => item.classList.toggle("selected", item === target));
+        showToast(`${target.textContent.trim()} dipilih untuk pratinjau.`);
+      } else if (action === "launch-demo") {
+        showToast("Halaman demo saja — game belum terhubung.");
+      } else if (action === "demo") {
+        showToast("Informasi ini masih berupa contoh; integrasi API dapat ditambahkan nanti.");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
