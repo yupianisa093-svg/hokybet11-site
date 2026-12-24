@@ -2,7 +2,8 @@
 
 Static, responsive HTML/CSS/JavaScript prototype. Pages and controls are local
 demonstrations only; login, registration, games, chat, notifications, and
-banking are not connected to a backend or API.
+banking are not connected to a backend or API. NexusGGR integration is planned
+as a later step.
 
 ## GitHub Pages
 

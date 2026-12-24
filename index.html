@@ -15,6 +15,7 @@
       --gold: #e5b94f;
       --gold-pale: #fff0b2;
       --red: #be1738;
+      --mint: #64e3b1;
       --muted: #a7a198;
       --line: rgba(229, 185, 79, .27);
       --glow: 0 0 22px rgba(229, 185, 79, .2);
@@ -181,6 +182,42 @@
     .game-card span { position: absolute; right: 6px; bottom: 7px; left: 8px; overflow: hidden; color: #fff; font-size: 11px; font-weight: 800; text-overflow: ellipsis; text-shadow: 0 2px 4px #000; white-space: nowrap; }
     .game-card b { position: absolute; top: 7px; left: 7px; padding: 2px 7px; border-radius: 6px; background: #be1738; font-size: 10px; }
     .game-card b.new { background: var(--gold); color: #170f05; }
+    .data-section { margin-top: 32px; }
+    .data-section .section-heading h2 { color: var(--mint); }
+    .data-section .section-heading h2::before { background: var(--mint); box-shadow: 0 0 11px rgba(100,227,177,.42); }
+    .live-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border: 1px solid rgba(100,227,177,.25); border-radius: 99px; background: rgba(100,227,177,.06); color: var(--mint); font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+    .live-tag::before { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); content: ""; box-shadow: 0 0 7px var(--mint); }
+    .scroll-row { display: grid; grid-auto-columns: 38%; grid-auto-flow: column; gap: 10px; overflow-x: auto; padding: 1px 1px 8px; scrollbar-width: thin; scrollbar-color: rgba(100,227,177,.3) transparent; }
+    .latest-card { min-width: 0; overflow: hidden; border: 1px solid rgba(100,227,177,.22); border-radius: 13px; background: linear-gradient(160deg,#1c1b19,#11100f 65%,#0b0a09); }
+    .latest-card img { display: block; width: 100%; aspect-ratio: 1.15; object-fit: cover; }
+    .latest-card-body { padding: 8px 9px 10px; }
+    .latest-card strong { display: block; overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+    .latest-card small { display: block; margin-top: 3px; color: var(--mint); font-size: 10px; font-weight: 750; }
+    .result-row { display: grid; grid-auto-columns: minmax(165px,1fr); grid-auto-flow: column; gap: 10px; overflow-x: auto; padding-bottom: 5px; }
+    .result-card { padding: 13px; border: 1px solid rgba(100,227,177,.22); border-radius: 14px; background: linear-gradient(145deg,#1a1a1b,#121112); }
+    .result-top { display: flex; align-items: center; justify-content: space-between; color: #ddd; font-size: 11px; font-weight: 800; }
+    .result-number { display: block; margin: 13px 0 3px; color: var(--mint); font-size: 31px; font-weight: 900; letter-spacing: .16em; line-height: 1; }
+    .result-card small { color: #898989; font-size: 10px; }
+    .empty-live { display: flex; min-height: 100px; align-items: center; gap: 12px; padding: 18px; border: 1px solid rgba(255,255,255,.09); border-radius: 14px; background: #151517; color: #aaa; font-size: 12px; font-weight: 750; letter-spacing: .04em; }
+    .provider-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+    .provider-card { display: flex; min-height: 66px; align-items: center; gap: 9px; padding: 8px; border: 1px solid rgba(100,227,177,.18); border-radius: 12px; background: linear-gradient(140deg,#111713,#09130e); }
+    .provider-mark { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border: 1px solid rgba(255,255,255,.13); border-radius: 11px; background: #141516; color: var(--mint); font-size: 12px; font-weight: 900; }
+    .provider-card strong { display: -webkit-box; overflow: hidden; color: #ddd; font-size: 9px; line-height: 1.2; text-overflow: ellipsis; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+    .payments { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+    .payment-card { display: flex; min-height: 67px; align-items: center; gap: 10px; padding: 10px; border: 1px solid rgba(100,227,177,.2); border-radius: 13px; background: rgba(9,18,13,.72); }
+    .payment-mark { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 11px; background: #f1f0eb; color: #111; font-size: 10px; font-weight: 900; }
+    .payment-card strong { font-size: 12px; }
+    .payment-card small { display: block; margin-top: 2px; color: var(--mint); font-size: 9px; font-weight: 750; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+    .benefit { display: flex; min-height: 65px; align-items: center; gap: 10px; padding: 11px; border: 1px solid rgba(100,227,177,.18); border-radius: 12px; background: linear-gradient(130deg,#101813,#0b100d); font-size: 12px; font-weight: 750; }
+    .benefit-mark { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 50%; background: rgba(100,227,177,.08); color: var(--mint); font-size: 17px; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; padding: 17px 0; text-align: center; }
+    .stats strong { display: block; color: var(--mint); font-size: 21px; }
+    .stats span { color: var(--muted); font-size: 10px; }
+    .responsible { margin: 4px 0 20px; color: #bdb5a8; font-size: 12px; text-align: center; }
+    .site-footer { margin-top: 26px; padding: 19px 5px 6px; border-top: 1px solid rgba(100,227,177,.17); color: var(--muted); font-size: 11px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; color: #d4cbbb; }
+    .site-footer p { margin: 7px 0; }
     .bottom-nav {
       position: fixed;
       z-index: 10;
@@ -291,6 +328,23 @@
       { id: "queens-fortune", title: "Queen's Fortune", category: "slot", label: "HOT", image: "assets/game-queen.jpg", description: "Kisah fantasi kerajaan dengan visual berkilau." }
     ];
 
+    const recentWins = [
+      { name: "Dragon Treasure", amount: "Rp 15.400.000", image: "assets/game-dragon.jpg" },
+      { name: "Thunder King", amount: "Rp 14.250.000", image: "assets/game-thunder.jpg" },
+      { name: "Queen's Fortune", amount: "Rp 13.100.000", image: "assets/game-queen.jpg" },
+      { name: "777 Fortune", amount: "Rp 12.850.000", image: "assets/hero-banner.jpg" }
+    ];
+
+    const providers = [
+      ["PP", "Pragmatic Play"], ["PG", "PG Soft"], ["POP", "Pop Play"],
+      ["88", "Slot 88"], ["AP", "Advant Play"], ["AG", "PlayAce"],
+      ["YG", "YGR"], ["KM", "KingMidas"], ["AS", "AskMeSlot"],
+      ["SBO", "SBO"], ["SG", "Spadegaming"], ["US", "UUSlot"],
+      ["WW", "WowGaming"], ["93", "93Connect"], ["WB", "WBet"],
+      ["DZ", "Digitain"], ["JBC", "JBC"], ["LS", "Lucky Sports"],
+      ["M8", "M9Bet"], ["3S", "3Sing"]
+    ];
+
     const iconPaths = {
       menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
       back: '<path d="m15 18-6-6 6-6"/><path d="M9 12h11"/>',
@@ -347,6 +401,15 @@
       return `<a class="game-card" href="#/game/${game.id}" aria-label="Lihat ${game.title}"><img src="${game.image}" alt="" loading="lazy"><b class="${badgeClass}">${game.label}</b><span>${game.title}</span></a>`;
     }
 
+    function recentWinCard(win) {
+      return `<a class="latest-card" href="#/jackpot"><img src="${win.image}" alt="" loading="lazy"><div class="latest-card-body"><strong>${win.name}</strong><small>${win.amount}</small></div></a>`;
+    }
+
+    function providerCard([mark, name]) {
+      const id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      return `<a class="provider-card" href="#/provider/${id}"><span class="provider-mark">${mark}</span><strong>${name}</strong></a>`;
+    }
+
     function categoryTile(category, activeId = "") {
       return `<a class="category${category.id === activeId ? " active" : ""}" href="#/${categoryPath(category.id)}"${category.id === activeId ? ' aria-current="page"' : ""}>${icon(category.icon)}<span>${category.title}</span></a>`;
     }
@@ -359,6 +422,15 @@
           <section class="jackpot" aria-label="Contoh jackpot"><div class="jackpot-title">♛ JACKPOT<small>PROGRESSIVE</small></div><div class="jackpot-value">IDR 14.581.253.140</div></section>
           <section class="section"><div class="section-heading"><h2>KATEGORI</h2></div><div class="categories">${categories.map((category) => categoryTile(category, "popular")).join("")}</div></section>
           <section class="section"><div class="section-heading"><h2>GAME POPULER</h2>${link("category/popular", `Lihat Semua ${icon("arrow")}`, "text-link")}</div><div class="game-grid">${games.map(gameCard).join("")}</div></section>
+          <section class="section data-section"><div class="section-heading"><h2>JACKPOT TERBARU</h2><span class="live-tag">DEMO</span>${link("jackpot", "SEMUA ›", "text-link")}</div><div class="scroll-row">${recentWins.map(recentWinCard).join("")}</div></section>
+          <section class="section data-section"><div class="section-heading"><h2>TOGEL</h2><span class="live-tag">CONTOH HASIL</span>${link("togel", "SEMUA ›", "text-link")}</div><div class="result-row"><a class="result-card" href="#/togel"><span class="result-top">MACAU <span class="live-tag">DEMO</span></span><strong class="result-number">0113</strong><small>Hasil contoh</small></a><a class="result-card" href="#/togel"><span class="result-top">SINGAPORE <span class="live-tag">DEMO</span></span><strong class="result-number">4094</strong><small>Hasil contoh</small></a><a class="result-card" href="#/togel"><span class="result-top">JEPANG <span class="live-tag">DEMO</span></span><strong class="result-number">2671</strong><small>Hasil contoh</small></a></div></section>
+          <section class="section data-section"><div class="section-heading"><h2>FOOTBALL</h2><span class="live-tag">INFO</span>${link("football", "SEMUA ›", "text-link")}</div><a class="empty-live" href="#/football">⚽ <span>BELUM ADA PERTANDINGAN LIVE</span></a></section>
+          <section class="section data-section"><div class="section-heading"><h2>PENYEDIA GAME</h2><span class="live-tag">${providers.length} DEMO</span>${link("providers", "SEMUA ›", "text-link")}</div><div class="provider-grid">${providers.slice(0,9).map(providerCard).join("")}</div></section>
+          <section class="section data-section"><div class="section-heading"><h2>METODE PEMBAYARAN</h2></div><div class="payments"><a class="payment-card" href="#/banking"><span class="payment-mark">QRIS</span><span><strong>QRIS</strong><small>DEMO</small></span></a><a class="payment-card" href="#/banking"><span class="payment-mark">BANK</span><span><strong>Transfer bank</strong><small>Belum terhubung</small></span></a></div></section>
+          <section class="section data-section"><div class="benefit-grid"><a class="benefit" href="#/about"><span class="benefit-mark">◇</span>Informasi layanan</a><a class="benefit" href="#/support"><span class="benefit-mark">↗</span>Pusat bantuan</a><a class="benefit" href="#/support"><span class="benefit-mark">24</span>Layanan dukungan</a><a class="benefit" href="#/promos"><span class="benefit-mark">♛</span>Bonus &amp; promosi</a></div></section>
+          <section class="stats" aria-label="Informasi situs"><div><strong>DEMO</strong><span>Mode tampilan</span></div><div><strong>API</strong><span>Belum terhubung</span></div><div><strong>24/7</strong><span>Contoh label</span></div></section>
+          <p class="responsible">Informasi pada halaman ini adalah pratinjau. Fitur layanan dan hasil belum aktif.</p>
+          <footer class="site-footer"><nav class="footer-links" aria-label="Tautan informasi">${link("about","Tentang Kami")}${link("providers","Penyedia Game")}${link("support","Bantuan")}${link("promos","Promosi")}</nav><p>Hokybet11 — pratinjau antarmuka website.</p><p>Data akun, transaksi, jackpot, dan hasil pertandingan belum terhubung ke API.</p></footer>
         </main>${bottomNav("home")}`;
     }
 
@@ -442,6 +514,34 @@
       return pageFrame(game.title, `${pageIntro("INFORMASI GAME", game.title, game.description)}<section class="panel"><img class="promo-image" src="${game.image}" alt="Artwork ${game.title}"><h2>${game.title}</h2><p>${game.description}</p><button class="button primary full" data-action="launch-demo" type="button">Buka halaman demo</button></section><div class="notice warning">Game belum terhubung ke penyedia, akun, atau layanan backend. Tombol ini hanya menampilkan konfirmasi demo.</div>${listRow("Kembali ke kategori","Jelajahi game lainnya","arrow","#/category/popular")}`, "game");
     }
 
+    function jackpotPage() {
+      return pageFrame("Jackpot", `${pageIntro("INFORMASI", "Jackpot terbaru", "Contoh tampilan kartu jackpot. Angka dan pemenang belum berasal dari data live.")}<div class="game-grid">${recentWins.map((win) => `<a class="game-card" href="#/jackpot"><img src="${win.image}" alt="" loading="lazy"><span>${win.name} · ${win.amount}</span></a>`).join("")}</div><section class="panel"><h2>Informasi jackpot</h2><p>Riwayat, hadiah, dan pembaruan jackpot akan ditampilkan setelah layanan backend resmi dihubungkan.</p></section><div class="notice">Semua nominal di halaman ini hanya data contoh, bukan hasil atau saldo nyata.</div>${listRow("Jelajahi game","Buka daftar kategori demo","gamepad","#/category/popular")}`, "game");
+    }
+
+    function togelPage() {
+      const draws = [["MACAU","0113"],["SINGAPORE","4094"],["JEPANG","2671"],["OREGON","5280"],["CAROLINA","7305"],["CHINA","1842"]];
+      return pageFrame("Togel", `${pageIntro("INFORMASI", "Pasaran togel", "Contoh kartu hasil untuk tata letak. Jadwal dan angka belum terhubung ke API.")}<div class="result-row">${draws.map(([name,number]) => `<article class="result-card"><span class="result-top">${name}<span class="live-tag">DEMO</span></span><strong class="result-number">${number}</strong><small>Hasil contoh · belum live</small></article>`).join("")}</div><section class="panel"><h2>Jadwal pasaran</h2><div class="list">${listRow("Macau","Jadwal akan tersedia setelah API diintegrasikan","arrow")}${listRow("Singapore","Jadwal akan tersedia setelah API diintegrasikan","arrow")}${listRow("Jepang","Jadwal akan tersedia setelah API diintegrasikan","arrow")}</div></section><div class="notice warning">Angka dan jadwal di halaman ini adalah contoh, bukan hasil resmi.</div>`);
+    }
+
+    function footballPage() {
+      return pageFrame("Football", `${pageIntro("INFORMASI", "Football", "Halaman pertandingan olahraga versi demo.")}<div class="empty-live">⚽ <span>BELUM ADA PERTANDINGAN LIVE</span></div><section class="panel"><h2>Pertandingan mendatang</h2><div class="empty">Jadwal pertandingan belum tersedia. Informasi akan ditampilkan setelah sumber data terhubung.</div></section><div class="notice">Halaman ini tidak memproses taruhan atau transaksi.</div>`);
+    }
+
+    function providersPage() {
+      return pageFrame("Penyedia game", `${pageIntro("KATALOG DEMO", "Penyedia game", "Daftar merek contoh untuk tata letak. Ketersediaan dan katalog resmi perlu dikonfirmasi saat integrasi.")}<div class="provider-grid">${providers.map(providerCard).join("")}</div><div class="notice">Logo, katalog, dan status provider belum dihubungkan ke API NexusGGR.</div>`);
+    }
+
+    function providerPage(id) {
+      const provider = providers.find(([mark, name]) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") === id);
+      const name = provider ? provider[1] : "Penyedia game";
+      const mark = provider ? provider[0] : "PG";
+      return pageFrame(name, `${pageIntro("DETAIL PROVIDER", name, "Informasi provider versi demo.")}<section class="panel profile-head"><span class="provider-mark">${mark}</span><div><h2 style="margin:0">${name}</h2><p style="margin:3px 0;color:var(--muted)">Katalog belum terhubung</p></div></section><div class="empty-live">BELUM ADA GAME YANG TERHUBUNG</div><div class="notice">Game dan status provider akan muncul setelah integrasi API NexusGGR. Tidak ada permainan aktif di halaman ini.</div>${listRow("Semua provider","Kembali ke katalog demo","arrow","#/providers")}`);
+    }
+
+    function aboutPage() {
+      return pageFrame("Tentang kami", `${pageIntro("TENTANG KAMI", "Selamat datang di Hokybet11", "Informasi tentang rancangan website dan rencana integrasi.")}<section class="panel"><h2>Platform dalam tahap pratinjau</h2><p>Halaman ini adalah prototipe antarmuka responsif. Navigasi, kategori, dan contoh konten disiapkan agar struktur situs bisa ditinjau sebelum integrasi layanan.</p><h2 style="margin-top:20px">Pengembangan selanjutnya</h2><p>Integrasi API NexusGGR akan dilakukan setelah konfigurasi dan dokumentasi API disiapkan. Kunci API tidak akan dimasukkan ke kode frontend atau repositori publik.</p></section><section class="panel"><h2>Bagian yang tersedia di demo</h2><div class="list">${listRow("Jackpot","Contoh kartu informasi","arrow","#/jackpot")}${listRow("Pasaran togel","Contoh hasil dan jadwal","arrow","#/togel")}${listRow("Football","Contoh halaman pertandingan","arrow","#/football")}${listRow("Penyedia game","Katalog provider contoh","arrow","#/providers")}</div></section><div class="notice">Tidak ada klaim saldo, hasil, lisensi, transaksi, atau keamanan operasional pada prototipe ini.</div>`);
+    }
+
     function showToast(message) {
       const toast = document.getElementById("toast");
       toast.textContent = message;
@@ -463,6 +563,12 @@
       else if (section === "notifications") app.innerHTML = notificationPage();
       else if (section === "menu") app.innerHTML = menuPage();
       else if (section === "live-chat") app.innerHTML = liveChatPage();
+      else if (section === "jackpot") app.innerHTML = jackpotPage();
+      else if (section === "togel") app.innerHTML = togelPage();
+      else if (section === "football") app.innerHTML = footballPage();
+      else if (section === "providers") app.innerHTML = providersPage();
+      else if (section === "provider") app.innerHTML = providerPage(route[1]);
+      else if (section === "about") app.innerHTML = aboutPage();
       else if (section === "category") app.innerHTML = categoryPage(route[1]);
       else if (section === "game") app.innerHTML = gamePage(route[1]);
       else app.innerHTML = homePage();
