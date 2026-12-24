@@ -1,7 +1,7 @@
-# Hokybet11 site demo
+# Hokybet11 website
 
-Static, responsive HTML/CSS/JavaScript prototype. Pages and controls are local
-demonstrations only; login, registration, games, chat, notifications, and
+Static, responsive HTML/CSS/JavaScript preview. Pages and controls are local
+examples only; login, registration, games, chat, notifications, and
 banking are not connected to a backend or API. NexusGGR integration is planned
 as a later step.
 
