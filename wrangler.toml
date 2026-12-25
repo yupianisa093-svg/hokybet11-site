@@ -1,0 +1,14 @@
+name = "hokybet11-site"
+main = "worker.js"
+compatibility_date = "2026-12-25"
+
+[assets]
+directory = "./"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hokybet11"
+database_id = ""
+
+[vars]
+VPS_API_URL = "https://api.nexusggr.com"
