@@ -60,17 +60,9 @@
     }
 
     .topbar.compact { grid-template-columns: 48px 1fr 48px; }
-    .brand {
-      justify-self: center;
-      color: var(--gold-pale);
-      font: italic 900 clamp(23px, 6vw, 37px)/1 Georgia, "Times New Roman", serif;
-      letter-spacing: -1.3px;
-      text-shadow: 0 2px #70440d, 0 0 17px rgba(246, 195, 72, .3);
-      white-space: nowrap;
-    }
-
-    .brand em { color: #cc2438; font-style: italic; }
-    .brand.small { justify-self: start; font-size: 21px; }
+    .brand { display: flex; width: min(100%, 174px); height: 58px; align-items: center; justify-self: center; overflow: hidden; }
+    .brand img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .brand.small { width: auto; height: auto; justify-self: start; font-size: 16px; font-weight: 750; white-space: nowrap; }
     .icon-link {
       display: grid;
       width: 42px;
@@ -161,33 +153,18 @@
     .jackpot {
       position: relative;
       display: flex;
-      min-height: 76px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      aspect-ratio: 580 / 118;
       overflow: hidden;
       isolation: isolate;
       margin: 12px 3% 8px;
-      padding: 12px clamp(22px, 5vw, 38px);
-      border: 1px solid rgba(255,231,155,.76);
-      border-radius: 18px;
-      background: radial-gradient(ellipse at 50% 0, rgba(255,211,99,.18), transparent 58%), linear-gradient(105deg, #170708, #51101b 46%, #190708);
-      box-shadow: inset 0 0 24px rgba(0,0,0,.55), 0 0 14px rgba(229,185,79,.2), 0 5px 20px rgba(125,12,35,.22);
-      animation: jackpot-glow 3.4s ease-in-out infinite;
+      border-radius: 14px;
+      background: #080a20;
+      box-shadow: 0 0 17px rgba(72,120,255,.25), 0 4px 18px rgba(0,0,0,.45);
     }
 
-    .jackpot-frame { position: absolute; z-index: -1; inset: 0; padding: 1px; border-radius: inherit; background: conic-gradient(from var(--ring-angle), #e5b94f, #671225 20%, #f33d56 37%, #fff0b2 50%, #671225 70%, #e5b94f); animation: ring-rotate 6s linear infinite; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; pointer-events: none; }
-    .jackpot-shine { position: absolute; z-index: 0; top: -80%; left: -35%; width: 24%; height: 260%; background: linear-gradient(90deg, transparent, rgba(255,230,159,.15), transparent); transform: rotate(22deg); animation: jackpot-sweep 5s ease-in-out infinite; pointer-events: none; }
-    .jackpot::before, .jackpot::after { position: absolute; z-index: 1; top: 50%; width: 8px; height: 8px; border: 1px solid var(--gold-pale); border-radius: 50%; background: #e5b94f; content: ""; transform: translateY(-50%); box-shadow: 0 0 9px rgba(255,226,139,.85); }
-    .jackpot::before { left: 9px; }
-    .jackpot::after { right: 9px; }
-    .jackpot-title, .jackpot-value { position: relative; z-index: 2; }
-    .jackpot-title { color: var(--gold-pale); font: 800 clamp(14px, 3vw, 19px)/1.1 Georgia, serif; }
-    .jackpot-title small { display: block; margin-top: 5px; color: #f1bf53; font: 750 9px/1 system-ui, sans-serif; letter-spacing: .18em; }
-    .jackpot-value { color: var(--gold-pale); font-size: clamp(14px, 3.5vw, 25px); font-variant-numeric: tabular-nums; font-weight: 900; white-space: nowrap; text-shadow: 0 0 12px rgba(255,218,117,.35), 0 0 24px rgba(237,49,80,.2); }
-    .jackpot-value small { display: block; margin-top: 4px; color: #d4c9b2; font-size: 8px; font-weight: 700; letter-spacing: .13em; text-align: right; }
-    @keyframes jackpot-glow { 50% { box-shadow: inset 0 0 28px rgba(0,0,0,.58), 0 0 22px rgba(229,185,79,.32), 0 5px 22px rgba(195,20,57,.3); } }
-    @keyframes jackpot-sweep { 0%, 34% { left: -35%; opacity: 0; } 45% { opacity: 1; } 68%, 100% { left: 120%; opacity: 0; } }
+    .jackpot-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+    .jackpot-value { position: absolute; top: 56%; left: 50%; width: 66%; color: #fff5b5; font-size: clamp(12px, 3.7vw, 24px); font-variant-numeric: tabular-nums; font-weight: 950; line-height: 1; text-align: center; white-space: nowrap; text-shadow: 0 1px 2px #06144a, 0 0 8px rgba(255,227,104,.95); transform: translate(-50%, -50%); }
+    .jackpot-value small { display: block; margin-top: 4px; color: #fff; font-size: clamp(6px, 1.25vw, 9px); font-weight: 750; letter-spacing: .08em; }
     .section { margin-top: 25px; }
     .category-section { margin-top: 0; }
     .category-section .section-heading { margin-bottom: 8px; }
@@ -337,19 +314,17 @@
 
     @media (max-width: 370px) {
       .topbar { grid-template-columns: 40px 1fr 82px; padding-inline: 9px; }
-      .brand { font-size: 21px; }
       .header-actions { gap: 4px; }
       .icon-link { width: 37px; height: 37px; }
-      .jackpot { flex-wrap: wrap; justify-content: center; gap: 8px; padding-block: 12px; text-align: center; }
-      .jackpot-title, .jackpot-value { width: 100%; }
-      .jackpot-value small { text-align: center; }
+      .brand { width: min(100%, 136px); height: 48px; }
+      .jackpot-value { width: 70%; }
       .game-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
       .game-card img { aspect-ratio: 1.25; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-      .button::before, .method::before, .support-card::before, .jackpot, .jackpot-frame, .jackpot-shine { animation: none !important; }
+      .button::before, .method::before, .support-card::before { animation: none !important; }
     }
   </style>
 </head>
@@ -434,7 +409,7 @@
       if (compact) {
         return `<header class="topbar compact">${link("home", icon("back"), "icon-link")}<div class="brand small">${title}</div>${link("support", icon("support"), "icon-link")}</header>`;
       }
-      return `<header class="topbar">${link("menu", icon("menu"), "icon-link")}<a class="brand" href="#/home" aria-label="Hokybet11 beranda">♛ HOKYBET<em>11</em></a><div class="header-actions">${link("support", icon("support"), "icon-link")}${link("notifications", icon("bell"), "icon-link")}</div></header>`;
+      return `<header class="topbar">${link("menu", icon("menu"), "icon-link")}<a class="brand" href="#/home" aria-label="Hokybet22 beranda"><img src="assets/logo-hokybet22.gif" alt="Hokybet22"></a><div class="header-actions">${link("support", icon("support"), "icon-link")}${link("notifications", icon("bell"), "icon-link")}</div></header>`;
     }
 
     function pageIntro(kicker, title, description) {
@@ -464,9 +439,8 @@
         <main>
           <a class="hero" href="#/promos" aria-label="Lihat promosi terbaru"><img src="assets/hero-banner.jpg" alt="Banner bonus member baru"></a>
           <section class="auth-actions" aria-label="Akun">${link("register", `${icon("user")}<span>Daftar Sekarang</span>`, "button primary")}${link("login", `${icon("arrow")}<span>Masuk</span>`, "button")}</section>
-          <section class="jackpot" aria-label="Contoh jackpot">
-            <span class="jackpot-frame" aria-hidden="true"></span><span class="jackpot-shine" aria-hidden="true"></span>
-            <div class="jackpot-title">♛ JACKPOT<small>PROGRESSIVE PRIZE POOL</small></div>
+          <section class="jackpot" aria-label="Progressive Jackpot, nilai ilustrasi bukan data live">
+            <img class="jackpot-art" src="assets/progressive-jackpot.gif" alt="">
             <div class="jackpot-value">IDR 14.581.253.140<small>NILAI ILUSTRASI · BUKAN DATA LIVE</small></div>
           </section>
           <section class="section category-section"><div class="section-heading"><h2>KATEGORI</h2></div><div class="categories">${categories.map((category) => categoryTile(category, "popular")).join("")}</div></section>
