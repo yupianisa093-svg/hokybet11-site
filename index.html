@@ -701,5 +701,139 @@
 
     render();
   </script>
+<script>
+(function () {
+  var GAME_API = "https://hokybet11-api.yupianisa093.workers.dev";
+
+  document.querySelectorAll('a.quick-link[href*="hokybet11-api"]').forEach(function (a) {
+    a.setAttribute("href", "#/lobby");
+  });
+
+  var style = document.createElement("style");
+  style.textContent = [
+    ".lobby-game{display:grid;gap:4px;padding:12px;border:1px solid #94682c;border-radius:12px;background:#24110d;color:#fff;text-align:left;cursor:pointer;transition:border-color .18s ease,transform .18s ease}",
+    ".lobby-game:hover{border-color:#e5b94f;transform:translateY(-2px)}",
+    ".lobby-game strong{font-size:12px;line-height:1.3}",
+    ".lobby-game small{color:#c9b9b3;font-size:10px}",
+    ".lobby-player{position:fixed;inset:0;z-index:30;display:none;background:#050505}",
+    ".lobby-player.on{display:block}",
+    ".lobby-player iframe{width:100%;height:100%;border:0}",
+    ".lobby-close{position:absolute;right:12px;top:12px;z-index:31}"
+  ].join("");
+  document.head.appendChild(style);
+
+  function lobbyMarkup() {
+    return pageFrame("Lobby Game",
+      pageIntro("KATALOG", "Lobby Game", "Pilih provider, lalu buka permainan.") +
+      '<section class="panel">' +
+        '<label class="field">Provider<select id="lobby-provider"><option value="">Memuat…</option></select></label>' +
+        '<div id="lobby-status" style="margin-top:10px;color:var(--muted);font-size:13px"></div>' +
+        '<div class="game-grid" id="lobby-games" style="margin-top:14px"></div>' +
+      '</section>' +
+      '<div class="lobby-player" id="lobby-player">' +
+        '<button class="button subtle lobby-close" id="lobby-close" type="button">Tutup</button>' +
+        '<iframe id="lobby-frame" title="Permainan" allow="fullscreen"></iframe>' +
+      '</div>',
+      "game");
+  }
+
+  function initLobby() {
+    var sel = document.getElementById("lobby-provider");
+    var grid = document.getElementById("lobby-games");
+    var status = document.getElementById("lobby-status");
+    var player = document.getElementById("lobby-player");
+    var frame = document.getElementById("lobby-frame");
+    var close = document.getElementById("lobby-close");
+    if (!sel || !grid) return;
+
+    function setS(m) { if (status) status.textContent = m; }
+
+    function loadGames(code) {
+      grid.innerHTML = "";
+      setS("Memuat game…");
+      fetch(GAME_API + "/api/games?provider=" + encodeURIComponent(code))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || d.status !== 1) throw new Error((d && (d.msg || d.message)) || "gagal memuat game");
+          var list = d.games || [];
+          if (!list.length) { setS("Tidak ada game untuk provider ini."); return; }
+          setS(list.length + " game tersedia");
+          grid.innerHTML = list.map(function (g) {
+            var gc = g.game_code || g.code;
+            var gn = g.game_name || g.name || gc;
+            return '<button class="lobby-game" type="button" data-code="' + gc +
+              '" data-provider="' + (g.provider_code || code) + '"><strong>' + gn +
+              '</strong><small>' + gc + '</small></button>';
+          }).join("");
+        })
+        .catch(function (e) { setS("Gagal memuat game: " + e.message); });
+    }
+
+    fetch(GAME_API + "/api/providers")
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || d.status !== 1) throw new Error((d && (d.msg || d.message)) || "gagal memuat provider");
+        var list = d.providers || [];
+        if (!list.length) { setS("Tidak ada provider aktif di akun agen ini."); return; }
+        sel.innerHTML = list.map(function (p) {
+          return '<option value="' + p.code + '">' + (p.name || p.code) + '</option>';
+        }).join("");
+        sel.value = list[0].code;
+        loadGames(sel.value);
+      })
+      .catch(function (e) { setS("Gagal memuat provider: " + e.message); });
+
+    sel.onchange = function () { loadGames(sel.value); };
+
+    grid.addEventListener("click", function (ev) {
+      var card = ev.target.closest("[data-code]");
+      if (!card) return;
+      setS("Membuka game…");
+      fetch(GAME_API + "/api/launch", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          provider_code: card.getAttribute("data-provider"),
+          game_code: card.getAttribute("data-code"),
+          user_code: "guest",
+          lang: "id"
+        })
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || d.status !== 1 || !d.url) throw new Error((d && (d.msg || d.message)) || "launch gagal");
+          frame.src = d.url;
+          player.classList.add("on");
+          setS("");
+        })
+        .catch(function (e) { setS("Gagal membuka game: " + e.message); });
+    });
+
+    if (close) close.onclick = function () {
+      player.classList.remove("on");
+      frame.src = "about:blank";
+    };
+  }
+
+  function isLobby() {
+    return (location.hash.replace(/^#\/?/, "").split("/")[0] || "") === "lobby";
+  }
+
+  function paint() {
+    var app = document.getElementById("app");
+    if (!app) return;
+    app.innerHTML = lobbyMarkup();
+    document.title = "Lobby Game — Hokybet11";
+    window.scrollTo(0, 0);
+    initLobby();
+  }
+
+  window.addEventListener("hashchange", function () {
+    if (isLobby()) setTimeout(paint, 0);
+  });
+
+  if (isLobby()) setTimeout(paint, 0);
+})();
+</script>
 </body>
 </html>
