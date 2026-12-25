@@ -7,6 +7,12 @@
   <meta name="description" content="Pratinjau responsif Hokybet11 dengan halaman navigasi, promosi, kategori, dan akun.">
   <title>Hokybet11 — Beranda</title>
   <style>
+    @property --ring-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
     :root {
       color-scheme: dark;
       --bg: #090807;
@@ -109,10 +115,28 @@
       cursor: pointer;
       box-shadow: inset 0 1px rgba(255,255,255,.16), 0 5px 15px rgba(0,0,0,.4);
       transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      isolation: isolate;
+    }
+
+    .button::before, .method::before, .support-card::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      background: conic-gradient(from var(--ring-angle), transparent 0 62%, #ffe79b 70%, #f13a55 77%, #e5b94f 83%, transparent 92%);
+      content: "";
+      animation: ring-rotate 3.2s linear infinite;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      pointer-events: none;
     }
 
     .button::after {
       position: absolute;
+      z-index: 1;
       top: -80%;
       left: -65%;
       width: 38%;
@@ -123,9 +147,11 @@
       transition: left .65s ease;
     }
 
-    .button:hover::after { left: 130%; }
+    @keyframes ring-rotate { to { --ring-angle: 360deg; } }
+    .button:hover::after, .method:hover::after, .support-card:hover::after { left: 130%; }
     .button:hover { transform: translateY(-2px); filter: brightness(1.13); box-shadow: 0 7px 20px rgba(0,0,0,.5), 0 0 18px rgba(229,185,79,.21); }
     .button:active { transform: translateY(1px); }
+    .button:focus-visible, .method:focus-visible, .support-card:focus-visible { outline: 2px solid var(--gold-pale); outline-offset: 3px; }
     .button.primary { background: linear-gradient(110deg, #8d1027, #c51a39 52%, #750b21) padding-box, linear-gradient(120deg, #ffe7a2, #e62f51 43%, #ffd977) border-box; box-shadow: inset 0 1px rgba(255,255,255,.24), 0 5px 17px rgba(0,0,0,.45), 0 0 17px rgba(193,20,49,.2); }
     .button.subtle { min-height: 43px; border-color: rgba(229,185,79,.35); background: #100e0b; box-shadow: none; }
     .button.full { width: 100%; }
@@ -135,24 +161,33 @@
     .jackpot {
       position: relative;
       display: flex;
-      min-height: 64px;
+      min-height: 76px;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      overflow: hidden;
+      isolation: isolate;
       margin: 12px 3% 8px;
-      padding: 10px clamp(18px, 4vw, 31px);
-      border: 1px solid #d6ad4d;
-      border-radius: 48px;
-      background: linear-gradient(100deg, #21080b, #68101d 48%, #1a0808);
-      box-shadow: inset 0 0 16px rgba(0,0,0,.55), 0 0 14px rgba(229,185,79,.14);
+      padding: 12px clamp(22px, 5vw, 38px);
+      border: 1px solid rgba(255,231,155,.76);
+      border-radius: 18px;
+      background: radial-gradient(ellipse at 50% 0, rgba(255,211,99,.18), transparent 58%), linear-gradient(105deg, #170708, #51101b 46%, #190708);
+      box-shadow: inset 0 0 24px rgba(0,0,0,.55), 0 0 14px rgba(229,185,79,.2), 0 5px 20px rgba(125,12,35,.22);
+      animation: jackpot-glow 3.4s ease-in-out infinite;
     }
 
-    .jackpot::before, .jackpot::after { position: absolute; top: 50%; width: 13px; height: 13px; border: 1px solid var(--gold-pale); border-radius: 50%; background: #541019; content: ""; transform: translateY(-50%); box-shadow: 0 0 10px rgba(229,185,79,.45); }
-    .jackpot::before { left: 8px; }
-    .jackpot::after { right: 8px; }
+    .jackpot-frame { position: absolute; z-index: -1; inset: 0; padding: 1px; border-radius: inherit; background: conic-gradient(from var(--ring-angle), #e5b94f, #671225 20%, #f33d56 37%, #fff0b2 50%, #671225 70%, #e5b94f); animation: ring-rotate 6s linear infinite; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; pointer-events: none; }
+    .jackpot-shine { position: absolute; z-index: 0; top: -80%; left: -35%; width: 24%; height: 260%; background: linear-gradient(90deg, transparent, rgba(255,230,159,.15), transparent); transform: rotate(22deg); animation: jackpot-sweep 5s ease-in-out infinite; pointer-events: none; }
+    .jackpot::before, .jackpot::after { position: absolute; z-index: 1; top: 50%; width: 8px; height: 8px; border: 1px solid var(--gold-pale); border-radius: 50%; background: #e5b94f; content: ""; transform: translateY(-50%); box-shadow: 0 0 9px rgba(255,226,139,.85); }
+    .jackpot::before { left: 9px; }
+    .jackpot::after { right: 9px; }
+    .jackpot-title, .jackpot-value { position: relative; z-index: 2; }
     .jackpot-title { color: var(--gold-pale); font: 800 clamp(14px, 3vw, 19px)/1.1 Georgia, serif; }
-    .jackpot-title small { display: block; margin-top: 4px; color: var(--gold); font: 700 9px/1 system-ui, sans-serif; letter-spacing: .19em; }
-    .jackpot-value { color: var(--gold-pale); font-size: clamp(14px, 3.5vw, 25px); font-weight: 900; white-space: nowrap; text-shadow: 0 0 12px rgba(255,218,117,.21); }
+    .jackpot-title small { display: block; margin-top: 5px; color: #f1bf53; font: 750 9px/1 system-ui, sans-serif; letter-spacing: .18em; }
+    .jackpot-value { color: var(--gold-pale); font-size: clamp(14px, 3.5vw, 25px); font-variant-numeric: tabular-nums; font-weight: 900; white-space: nowrap; text-shadow: 0 0 12px rgba(255,218,117,.35), 0 0 24px rgba(237,49,80,.2); }
+    .jackpot-value small { display: block; margin-top: 4px; color: #d4c9b2; font-size: 8px; font-weight: 700; letter-spacing: .13em; text-align: right; }
+    @keyframes jackpot-glow { 50% { box-shadow: inset 0 0 28px rgba(0,0,0,.58), 0 0 22px rgba(229,185,79,.32), 0 5px 22px rgba(195,20,57,.3); } }
+    @keyframes jackpot-sweep { 0%, 34% { left: -35%; opacity: 0; } 45% { opacity: 1; } 68%, 100% { left: 120%; opacity: 0; } }
     .section { margin-top: 25px; }
     .category-section { margin-top: 0; }
     .category-section .section-heading { margin-bottom: 8px; }
@@ -275,13 +310,15 @@
     .notice { margin: 14px 0; padding: 12px 14px; border: 1px solid rgba(229,185,79,.25); border-radius: 11px; background: rgba(229,185,79,.06); color: #d4c9b2; font-size: 12px; }
     .notice.warning { border-color: rgba(232,86,92,.35); background: rgba(169,17,39,.09); }
     .method-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
-    .method { display: grid; min-height: 48px; place-items: center; padding: 8px; border: 1px solid rgba(229,185,79,.23); border-radius: 10px; background: #100e0b; color: #e9e3d8; text-align: center; cursor: pointer; }
+    .method { position: relative; display: grid; min-height: 48px; place-items: center; overflow: hidden; isolation: isolate; padding: 8px; border: 1px solid rgba(229,185,79,.23); border-radius: 10px; background: #100e0b; color: #e9e3d8; text-align: center; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
     .method.selected { border-color: var(--gold); background: rgba(181,128,36,.14); box-shadow: 0 0 13px rgba(229,185,79,.12); }
+    .method:hover, .support-card:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 7px 18px rgba(0,0,0,.35), 0 0 16px rgba(229,185,79,.17); }
+    .method::after, .support-card::after { position: absolute; z-index: 1; top: -80%; left: -65%; width: 38%; height: 260%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent); content: ""; transform: rotate(22deg); transition: left .65s ease; pointer-events: none; }
     .promo-image { display: block; width: 100%; margin: 10px 0 14px; border: 1px solid #9d6a26; border-radius: 13px; }
     .profile-head { display: flex; align-items: center; gap: 14px; }
     .avatar { display: grid; width: 54px; height: 54px; flex: 0 0 54px; place-items: center; border: 1px solid var(--gold); border-radius: 50%; background: linear-gradient(135deg,#563009,#160d08); color: var(--gold-pale); font-size: 23px; }
     .support-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .support-card { display: grid; min-height: 112px; align-content: center; justify-items: start; gap: 5px; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); }
+    .support-card { position: relative; display: grid; min-height: 112px; align-content: center; justify-items: start; gap: 5px; overflow: hidden; isolation: isolate; padding: 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--panel); color: inherit; text-align: left; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
     .support-card svg { width: 24px; height: 24px; color: var(--gold); }
     .support-card small { color: var(--muted); }
     .chat-box { display: grid; min-height: 250px; align-content: end; gap: 10px; }
@@ -303,13 +340,16 @@
       .brand { font-size: 21px; }
       .header-actions { gap: 4px; }
       .icon-link { width: 37px; height: 37px; }
-      .jackpot { flex-wrap: wrap; }
+      .jackpot { flex-wrap: wrap; justify-content: center; gap: 8px; padding-block: 12px; text-align: center; }
+      .jackpot-title, .jackpot-value { width: 100%; }
+      .jackpot-value small { text-align: center; }
       .game-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
       .game-card img { aspect-ratio: 1.25; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .button::before, .method::before, .support-card::before, .jackpot, .jackpot-frame, .jackpot-shine { animation: none !important; }
     }
   </style>
 </head>
@@ -424,7 +464,11 @@
         <main>
           <a class="hero" href="#/promos" aria-label="Lihat promosi terbaru"><img src="assets/hero-banner.jpg" alt="Banner bonus member baru"></a>
           <section class="auth-actions" aria-label="Akun">${link("register", `${icon("user")}<span>Daftar Sekarang</span>`, "button primary")}${link("login", `${icon("arrow")}<span>Masuk</span>`, "button")}</section>
-          <section class="jackpot" aria-label="Contoh jackpot"><div class="jackpot-title">♛ JACKPOT<small>PROGRESSIVE</small></div><div class="jackpot-value">IDR 14.581.253.140</div></section>
+          <section class="jackpot" aria-label="Contoh jackpot">
+            <span class="jackpot-frame" aria-hidden="true"></span><span class="jackpot-shine" aria-hidden="true"></span>
+            <div class="jackpot-title">♛ JACKPOT<small>PROGRESSIVE PRIZE POOL</small></div>
+            <div class="jackpot-value">IDR 14.581.253.140<small>NILAI ILUSTRASI · BUKAN DATA LIVE</small></div>
+          </section>
           <section class="section category-section"><div class="section-heading"><h2>KATEGORI</h2></div><div class="categories">${categories.map((category) => categoryTile(category, "popular")).join("")}</div></section>
           <section class="section"><div class="section-heading"><h2>GAME POPULER</h2>${link("category/popular", `Lihat Semua ${icon("arrow")}`, "text-link")}</div><div class="game-grid">${games.map(gameCard).join("")}</div></section>
           <section class="section data-section"><div class="section-heading"><h2>JACKPOT TERBARU</h2><span class="live-tag">CONTOH</span>${link("jackpot", "SEMUA ›", "text-link")}</div><div class="scroll-row">${recentWins.map(recentWinCard).join("")}</div></section>
