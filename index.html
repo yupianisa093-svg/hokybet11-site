@@ -711,8 +711,9 @@
 
   var style = document.createElement("style");
   style.textContent = [
-    ".lobby-game{display:grid;gap:4px;padding:12px;border:1px solid #94682c;border-radius:12px;background:#24110d;color:#fff;text-align:left;cursor:pointer;transition:border-color .18s ease,transform .18s ease}",
+    ".lobby-game{display:grid;gap:4px;padding:8px;border:1px solid #94682c;border-radius:12px;background:#24110d;color:#fff;text-align:left;cursor:pointer;transition:border-color .18s ease,transform .18s ease}",
     ".lobby-game:hover{border-color:#e5b94f;transform:translateY(-2px)}",
+    ".lobby-game img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#0e0b09}",
     ".lobby-game strong{font-size:12px;line-height:1.3}",
     ".lobby-game small{color:#c9b9b3;font-size:10px}",
     ".lobby-player{position:fixed;inset:0;z-index:30;display:none;background:#050505}",
@@ -759,11 +760,13 @@
           if (!list.length) { setS("Tidak ada game untuk provider ini."); return; }
           setS(list.length + " game tersedia");
           grid.innerHTML = list.map(function (g) {
-            var gc = g.game_code || g.code;
+            var gc = g.game_code || g.code || code;
             var gn = g.game_name || g.name || gc;
+            var img = (g.banners && g.banners.landscape) || g.banner || g.image || "";
             return '<button class="lobby-game" type="button" data-code="' + gc +
-              '" data-provider="' + (g.provider_code || code) + '"><strong>' + gn +
-              '</strong><small>' + gc + '</small></button>';
+              '" data-provider="' + (g.provider_code || code) + '">' +
+              (img ? '<img src="' + img + '" alt="" loading="lazy">' : '') +
+              '<strong>' + gn + '</strong><small>' + gc + '</small></button>';
           }).join("");
         })
         .catch(function (e) { setS("Gagal memuat game: " + e.message); });
