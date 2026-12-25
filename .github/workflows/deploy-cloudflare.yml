@@ -14,8 +14,15 @@ jobs:
         env:
           CLOUDFLARE_D1_DATABASE_ID: ${{ secrets.CLOUDFLARE_D1_DATABASE_ID }}
         run: sed -i "s/database_id = \"\"/database_id = \"$CLOUDFLARE_D1_DATABASE_ID\"/" wrangler.toml
-      - uses: cloudflare/wrangler-action@v3
+      - name: Apply D1 schema
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: d1 execute hokybet11 --file=schema.sql --remote && deploy
+          command: d1 execute hokybet11 --file=schema.sql --remote
+      - name: Deploy Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
