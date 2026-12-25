@@ -705,6 +705,26 @@
 (function () {
   var GAME_API = "https://hokybet11-api.yupianisa093.workers.dev";
 
+  var CAT_RULES = {
+    "popular": null,
+    "slot": { exclude: ["live", "sport", "nexustrike", "fish", "hunter", "spribe", "mini"] },
+    "live-casino": { include: ["live"] },
+    "olahraga": { include: ["sport", "nexustrike"] },
+    "poker": { include: ["poker"] },
+    "e-game": { include: ["spribe", "fish", "hunter", "mini", "arcade"] }
+  };
+
+  function matchProvider(p, rule) {
+    if (!rule) return true;
+    var t = ((p.code || "") + " " + (p.name || "") + " " + (p.type || "")).toLowerCase();
+    var words = rule.include || rule.exclude;
+    var hit = false;
+    for (var i = 0; i < words.length; i++) {
+      if (t.indexOf(words[i]) !== -1) { hit = true; break; }
+    }
+    return rule.include ? hit : !hit;
+  }
+
   document.querySelectorAll('a.quick-link[href*="hokybet11-api"]').forEach(function (a) {
     a.setAttribute("href", "#/lobby");
   });
@@ -735,7 +755,7 @@
         if (categories[i].id === parts[1]) { found = categories[i]; break; }
       }
       var cat = found || categories[0];
-      return { type: "category", title: cat.title, desc: cat.description, active: "game", catId: cat.id };
+      return { type: "category", title: cat.title, desc: cat.description, active: "game", catId: cat.id, rule: CAT_RULES[cat.id] || null };
     }
     return null;
   }
@@ -761,7 +781,7 @@
       info.active);
   }
 
-  function initLobby() {
+  function initLobby(info) {
     var sel = document.getElementById("lobby-provider");
     var grid = document.getElementById("lobby-games");
     var status = document.getElementById("lobby-status");
@@ -799,7 +819,8 @@
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || d.status !== 1) throw new Error((d && (d.msg || d.message)) || "gagal memuat provider");
-        var list = d.providers || [];
+        var all = d.providers || [];
+        var list = all.filter(function (p) { return matchProvider(p, info.rule); });
         if (!list.length) { setS("Tidak ada provider aktif di akun agen ini."); return; }
         sel.innerHTML = list.map(function (p) {
           return '<option value="' + p.code + '">' + (p.name || p.code) + '</option>';
@@ -849,7 +870,7 @@
     app.innerHTML = pageMarkup(info);
     document.title = info.title + " — Hokybet11";
     window.scrollTo(0, 0);
-    initLobby();
+    initLobby(info);
   }
 
   window.addEventListener("hashchange", function () {
