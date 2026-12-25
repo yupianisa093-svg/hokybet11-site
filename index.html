@@ -723,9 +723,32 @@
   ].join("");
   document.head.appendChild(style);
 
-  function lobbyMarkup() {
-    return pageFrame("Lobby Game",
-      pageIntro("KATALOG", "Lobby Game", "Pilih provider, lalu buka permainan.") +
+  function routeInfo() {
+    var parts = location.hash.replace(/^#\/?/, "").split("/");
+    var section = parts[0] || "";
+    if (section === "lobby") {
+      return { type: "lobby", title: "Lobby Game", desc: "Pilih provider, lalu buka permainan.", active: "game" };
+    }
+    if (section === "category") {
+      var found = null;
+      for (var i = 0; i < categories.length; i++) {
+        if (categories[i].id === parts[1]) { found = categories[i]; break; }
+      }
+      var cat = found || categories[0];
+      return { type: "category", title: cat.title, desc: cat.description, active: "game", catId: cat.id };
+    }
+    return null;
+  }
+
+  function pageMarkup(info) {
+    var tiles = "";
+    if (info.type === "category") {
+      tiles = '<div class="categories" style="margin-bottom:16px">' +
+        categories.map(function (c) { return categoryTile(c, info.catId); }).join("") + '</div>';
+    }
+    return pageFrame(info.title,
+      pageIntro("KATALOG", info.title, info.desc) +
+      tiles +
       '<section class="panel">' +
         '<label class="field">Provider<select id="lobby-provider"><option value="">Memuat…</option></select></label>' +
         '<div id="lobby-status" style="margin-top:10px;color:var(--muted);font-size:13px"></div>' +
@@ -735,7 +758,7 @@
         '<button class="button subtle lobby-close" id="lobby-close" type="button">Tutup</button>' +
         '<iframe id="lobby-frame" title="Permainan" allow="fullscreen"></iframe>' +
       '</div>',
-      "game");
+      info.active);
   }
 
   function initLobby() {
@@ -818,24 +841,22 @@
     };
   }
 
-  function isLobby() {
-    return (location.hash.replace(/^#\/?/, "").split("/")[0] || "") === "lobby";
-  }
-
   function paint() {
+    var info = routeInfo();
+    if (!info) return;
     var app = document.getElementById("app");
     if (!app) return;
-    app.innerHTML = lobbyMarkup();
-    document.title = "Lobby Game — Hokybet11";
+    app.innerHTML = pageMarkup(info);
+    document.title = info.title + " — Hokybet11";
     window.scrollTo(0, 0);
     initLobby();
   }
 
   window.addEventListener("hashchange", function () {
-    if (isLobby()) setTimeout(paint, 0);
+    if (routeInfo()) setTimeout(paint, 0);
   });
 
-  if (isLobby()) setTimeout(paint, 0);
+  if (routeInfo()) setTimeout(paint, 0);
 })();
 </script>
 </body>
