@@ -173,25 +173,29 @@
     .section-heading h2::before { display: inline-block; width: 5px; height: 19px; margin-right: 9px; border-radius: 4px; background: #cb1838; content: ""; vertical-align: -3px; box-shadow: 0 0 10px rgba(203,24,56,.4); }
     .text-link { border: 0; background: none; color: var(--gold-pale); cursor: pointer; }
     .text-link svg { width: 18px; height: 18px; vertical-align: middle; }
-    .categories { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 8px; }
+    .categories { display: flex; gap: 12px; overflow-x: auto; margin-inline: -14px; padding: 4px 14px 11px; scrollbar-width: none; scroll-snap-type: x mandatory; }
+    .categories::-webkit-scrollbar { display: none; }
     .category {
       display: grid;
-      min-height: 84px;
+      flex: 0 0 144px;
+      min-height: 112px;
       align-content: center;
       justify-items: center;
-      gap: 5px;
+      gap: 9px;
       border: 1px solid transparent;
-      border-radius: 13px;
+      border-radius: 19px;
       background: linear-gradient(145deg, #211e19, #0b0a09 75%) padding-box, linear-gradient(145deg, rgba(255,255,255,.2), #725321, rgba(255,255,255,.06)) border-box;
       color: #f7f3ea;
-      font-size: clamp(9px, 1.7vw, 12px);
+      font-size: 15px;
+      font-weight: 650;
       text-align: center;
       box-shadow: inset 0 1px rgba(255,255,255,.09), 0 5px 12px rgba(0,0,0,.35);
       transition: transform .18s ease, box-shadow .18s ease;
+      scroll-snap-align: start;
     }
 
     .category:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(229,185,79,.18); }
-    .category svg { width: 27px; height: 27px; fill: none; stroke: var(--gold-pale); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; filter: drop-shadow(0 0 6px rgba(229,185,79,.3)); }
+    .category svg { width: 43px; height: 43px; fill: none; stroke: var(--gold-pale); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; filter: drop-shadow(0 0 6px rgba(229,185,79,.3)); }
     .category.active { border-color: var(--gold-pale); background: linear-gradient(145deg, #70200e, #24100b 76%) padding-box, linear-gradient(145deg, #fff1b0, #d38b27 50%, #fff0b0) border-box; box-shadow: 0 0 9px rgba(246,202,99,.28), 0 0 20px rgba(246,202,99,.16); }
     .game-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
     .game-card { position: relative; display: block; min-width: 0; overflow: hidden; border: 1px solid #94682c; border-radius: 14px; background: #160e0c; box-shadow: 0 5px 14px rgba(0,0,0,.35); }
@@ -304,10 +308,24 @@
     .empty { padding: 28px 15px; text-align: center; color: var(--muted); }
     .toast { position: fixed; z-index: 20; right: 16px; bottom: calc(90px + env(safe-area-inset-bottom)); left: 16px; width: fit-content; max-width: min(440px, calc(100vw - 32px)); margin-inline: auto; padding: 11px 15px; border: 1px solid rgba(229,185,79,.4); border-radius: 11px; background: #1b1711; color: #fff2cd; box-shadow: 0 8px 26px rgba(0,0,0,.5); opacity: 0; pointer-events: none; transform: translateY(8px); transition: .2s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
+    .quick-actions { position: fixed; z-index: 12; right: max(14px, calc((100vw - 720px) / 2 + 14px)); bottom: calc(108px + env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: 11px; }
+    .quick-links { display: grid; justify-items: end; gap: 9px; }
+    .quick-links[hidden] { display: none; }
+    .quick-link { display: flex; min-height: 46px; align-items: center; gap: 10px; padding: 4px 13px 4px 5px; border: 1px solid rgba(255,231,155,.56); border-radius: 28px; background: linear-gradient(120deg, #211810, #100d0c 68%, #351019); color: #fff8e4; font-size: 13px; font-weight: 800; box-shadow: 0 4px 16px rgba(0,0,0,.48), 0 0 12px rgba(229,185,79,.13); animation: quick-pop .18s ease-out both; }
+    .quick-link:nth-child(2) { animation-delay: .025s; }
+    .quick-link:nth-child(3) { animation-delay: .05s; }
+    .quick-link:nth-child(4) { animation-delay: .075s; }
+    .quick-icon { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(255,231,155,.5); border-radius: 50%; background: linear-gradient(145deg, #a92136, #4e1118 70%); color: #ffe9a2; font-size: 11px; font-weight: 900; }
+    .quick-toggle { display: grid; width: 54px; height: 54px; place-items: center; border: 2px solid #ffdfa0; border-radius: 50%; background: radial-gradient(circle at 35% 25%, #d1a344, #841b2d 58%, #270b12); color: #fff4ca; box-shadow: 0 0 0 4px rgba(9,8,7,.94), 0 0 22px rgba(229,185,79,.52), 0 0 28px rgba(190,23,56,.3); cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+    .quick-toggle:hover { transform: scale(1.06); }
+    .quick-toggle-icon { font-size: 31px; font-weight: 400; line-height: 1; transition: transform .2s ease; }
+    .quick-actions.is-open .quick-toggle-icon { transform: rotate(45deg); }
+    @keyframes quick-pop { from { opacity: 0; transform: translateY(7px) scale(.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
     :focus-visible { outline: 2px solid var(--gold-pale); outline-offset: 3px; }
 
     @media (min-width: 600px) {
-      .category { min-height: 98px; }
+      .category { flex-basis: 144px; }
       main { padding-inline: 20px; }
       .game-card img { aspect-ratio: 1.6; }
     }
@@ -324,13 +342,22 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-      .button::before, .method::before, .support-card::before { animation: none !important; }
+      .button::before, .method::before, .support-card::before, .quick-link { animation: none !important; }
     }
   </style>
 </head>
 <body>
   <div class="shell" id="app" aria-live="polite"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <aside class="quick-actions" id="quick-actions" aria-label="Tautan cepat">
+    <nav class="quick-links" id="quick-links" aria-label="Tautan cepat" hidden>
+      <a class="quick-link" href="#/support/telegram"><span class="quick-icon" aria-hidden="true">TG</span>Telegram</a>
+      <a class="quick-link" href="#/support/whatsapp"><span class="quick-icon" aria-hidden="true">WA</span>WhatsApp</a>
+      <a class="quick-link" href="#/rtp"><span class="quick-icon" aria-hidden="true">RTP</span>Informasi RTP</a>
+      <a class="quick-link" href="#/jackpot-proof"><span class="quick-icon" aria-hidden="true">JP</span>Bukti jackpot</a>
+    </nav>
+    <button class="quick-toggle" id="quick-toggle" type="button" aria-label="Buka tautan cepat" aria-controls="quick-links" aria-expanded="false"><span class="quick-toggle-icon" aria-hidden="true">+</span><span class="visually-hidden">Tautan cepat</span></button>
+  </aside>
 
   <script>
     const categories = [
@@ -388,7 +415,27 @@
     const link = (path, label, className = "") => `<a class="${className}" href="#/${path}">${label}</a>`;
     const categoryPath = (id) => `category/${id}`;
     const app = document.getElementById("app");
+    const quickActions = document.getElementById("quick-actions");
+    const quickLinks = document.getElementById("quick-links");
+    const quickToggle = document.getElementById("quick-toggle");
     let toastTimer;
+
+    function setQuickMenu(open) {
+      quickActions.classList.toggle("is-open", open);
+      quickLinks.hidden = !open;
+      quickToggle.setAttribute("aria-expanded", String(open));
+      quickToggle.setAttribute("aria-label", open ? "Tutup tautan cepat" : "Buka tautan cepat");
+    }
+
+    quickToggle.addEventListener("click", () => {
+      setQuickMenu(quickToggle.getAttribute("aria-expanded") !== "true");
+    });
+    quickLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setQuickMenu(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setQuickMenu(false);
+    });
 
     function bottomNav(active) {
       const items = [
@@ -513,6 +560,19 @@
       </div><div class="notice">Belum ada kontak layanan yang dihubungkan.</div>`);
     }
 
+    function contactPage(channel) {
+      const title = channel === "telegram" ? "Telegram" : "WhatsApp";
+      return pageFrame(title, `${pageIntro("KONTAK RESMI", title, `Halaman ${title} sudah disiapkan.`)}<section class="panel"><h2>Kontak belum dihubungkan</h2><p>Tautan resmi ${title} belum diberikan, jadi tombol ini belum membuka percakapan.</p><div class="notice warning">Jangan kirim pesan atau data akun ke tautan yang belum terverifikasi.</div></section>${listRow("Kembali ke bantuan","Lihat pilihan bantuan lainnya","support","#/support")}`, "account");
+    }
+
+    function rtpPage() {
+      return pageFrame("Informasi RTP", `${pageIntro("INFORMASI", "RTP permainan", "RTP resmi hanya dapat ditampilkan dari data penyedia yang terverifikasi.")}<section class="panel"><h2>Data belum tersedia</h2><p>Sumber RTP belum terhubung. Tidak ada persentase atau klaim hasil yang ditampilkan sebagai data aktual.</p><div class="notice warning">Angka RTP tidak menjamin hasil permainan tertentu.</div></section>${listRow("Jelajahi game","Kembali ke kategori permainan","gamepad","#/category/popular")}`, "game");
+    }
+
+    function jackpotProofPage() {
+      return pageFrame("Bukti jackpot", `${pageIntro("TRANSPARANSI", "Bukti jackpot", "Catatan hadiah resmi akan ditampilkan setelah sumber data terverifikasi terhubung.")}<section class="panel"><h2>Belum ada bukti terverifikasi</h2><p>Belum ada data resmi jackpot yang tersedia untuk ditampilkan.</p><div class="notice warning">Nominal pada banner dan kartu jackpot adalah ilustrasi, bukan bukti pembayaran atau hasil langsung.</div></section>${listRow("Lihat informasi jackpot","Buka halaman jackpot","arrow","#/jackpot")}`, "game");
+    }
+
     function notificationPage() {
       return pageFrame("Notifikasi", `${pageIntro("PEMBARUAN", "Notifikasi", "Pengumuman dan informasi.")}<section class="panel list">${listRow("Selamat datang","Pratinjau situs siap untuk integrasi API.","bell","#/home")}${listRow("Informasi promosi","Lihat program yang tersedia.","bell","#/promos")}</section>`);
     }
@@ -582,11 +642,13 @@
       else if (section === "banking") app.innerHTML = bankingPage(route[1] || "deposit");
       else if (section === "account") app.innerHTML = accountPage();
       else if (section === "history") app.innerHTML = historyPage();
-      else if (section === "support") app.innerHTML = supportPage();
+      else if (section === "support") app.innerHTML = ["telegram", "whatsapp"].includes(route[1]) ? contactPage(route[1]) : supportPage();
       else if (section === "notifications") app.innerHTML = notificationPage();
       else if (section === "menu") app.innerHTML = menuPage();
       else if (section === "live-chat") app.innerHTML = liveChatPage();
       else if (section === "jackpot") app.innerHTML = jackpotPage();
+      else if (section === "jackpot-proof") app.innerHTML = jackpotProofPage();
+      else if (section === "rtp") app.innerHTML = rtpPage();
       else if (section === "togel") app.innerHTML = togelPage();
       else if (section === "football") app.innerHTML = footballPage();
       else if (section === "providers") app.innerHTML = providersPage();
@@ -600,7 +662,10 @@
       window.scrollTo(0, 0);
     }
 
-    window.addEventListener("hashchange", render);
+    window.addEventListener("hashchange", () => {
+      render();
+      setQuickMenu(false);
+    });
     app.addEventListener("submit", (event) => {
       const form = event.target;
       if (!(form instanceof HTMLFormElement)) return;
